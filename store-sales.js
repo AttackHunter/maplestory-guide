@@ -209,6 +209,7 @@ window.STORE_SALES = {
     ["2026-11-29", "Battle Axe (drop)", 3450, 0, 1],
     ["2026-11-29", "Cape Accuracy Scroll: Lesser", 49999, 40000, 2],
     ["2026-11-29", "Cape Accuracy Scroll: Lesser", 49999, 40000, 4],
-    ["2026-11-29", "Zeco A62 7sl", 19999, 13333, 1]
+    ["2026-11-29", "Zeco A62 7sl", 19999, 13333, 1],
+    ["2026-11-29", "Wolbi Throwing Stars (500)", 2999, 1000, 1]
   ]
 };

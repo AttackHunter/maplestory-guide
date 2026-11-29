@@ -3,7 +3,7 @@
 // One row per sale: [day (Israel time), item, sold for each, paid each (null = cost unknown, 0 = a drop), qty].
 // Profit = sold for x 0.97 (the 3% store fee) - paid. Claude appends a row each time Sergei reports a sale.
 window.STORE_SALES = {
-  updated: "2026-11-19T19:05",
+  updated: "2026-11-29T17:54",
   fee: 0.03,
   sales: [
     ["2026-10-24", "Mystery Palette Exchange Coupon", 115000, null, 1],
@@ -174,6 +174,39 @@ window.STORE_SALES = {
     ["2026-11-19", "Wolbi Throwing Stars (500)", 2999, 1000, 5],
     ["2026-11-19", "Blue Training Shirt (drop)", 1549, 0, 1],
     ["2026-11-19", "Polearm (drop)", 2999, 0, 1],
-    ["2026-11-19", "Work Gloves", 1499, 0, 1]
+    ["2026-11-19", "Work Gloves", 1499, 0, 1],
+    ["2026-11-27", "Crossbow Attack Scroll: Intermediate", 107999, 90000, 1],
+    ["2026-11-27", "Cat Lolita Cape", 139999, 119999, 1],
+    ["2026-11-27", "Fairy Wing (quest reward)", 64999, 0, 1],
+    ["2026-11-27", "Skull Beanie", 74999, 65000, 1],
+    ["2026-11-27", "Shinkita A66 sl6", 84999, 42500, 1],
+    ["2026-11-27", "Frog Word Bubble Ring", 179999, 150000, 1],
+    ["2026-11-27", "Orange Hooded Zip-Up (crate drop)", 49999, 0, 1],
+    ["2026-11-27", "Golden Mole A80 0sl", 44999, 39999, 1],
+    ["2026-11-27", "Beige Plain Robe (drop)", 2999, 0, 1],
+    ["2026-11-27", "Earring LUK Scroll: Intermediate", 129999, 98000, 1],
+    ["2026-11-28", "Korean Fan A62 0sl", 269999, 229999, 1],
+    ["2026-11-28", "One-Handed Weapon Crafting Catalyst", 21999, 45000, 1],
+    ["2026-11-28", "Skull Beanie", 77999, 65000, 1],
+    ["2026-11-29", "Dark Crusader Chainmail STR 6", 32999, 21499, 1],
+    ["2026-11-29", "Olympus A69 7sl", 59999, 45000, 1],
+    ["2026-11-29", "Olympus A68 7sl", 37999, 24000, 1],
+    ["2026-11-29", "Red-Lined Kismet STR 11", 37999, 25555, 1],
+    ["2026-11-29", "Black Sack: Stumpy", 144999, 120000, 2],
+    ["2026-11-29", "Tania Sword", 819999, 800000, 1],
+    ["2026-11-29", "Cape Accuracy Scroll: Lesser", 47999, 40000, 6],
+    ["2026-11-29", "Blood Avarice A29 7sl", 39999, 29999, 1],
+    ["2026-11-29", "Orange Cat Beanie", 106999, 80000, 1],
+    ["2026-11-29", "Chained Princess Coat", 94999, 70000, 1],
+    ["2026-11-29", "Kumbi Throwing Stars", 1400000, null, 1],
+    ["2026-11-29", "Cape Accuracy Scroll: Lesser", 49999, 40000, 4],
+    ["2026-11-29", "Wolbi Throwing Stars (500)", 2999, 1000, 7],
+    ["2026-11-29", "Work Gloves crit 5, 4sl", 489999, 399000, 1],
+    ["2026-11-29", "Steel Slain A32 7sl", 489999, 424999, 1],
+    ["2026-11-29", "Dark Garner crit 2, 5sl", 99999, 49999, 1],
+    ["2026-11-29", "Aqua Golden Circlet INT 5", 419999, 379999, 1],
+    ["2026-11-29", "Blood Avarice A29 7sl", 39999, 29999, 1],
+    ["2026-11-29", "Battle Axe (drop)", 3450, 0, 1],
+    ["2026-11-29", "Cape Accuracy Scroll: Lesser", 49999, 40000, 2]
   ]
 };

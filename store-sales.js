@@ -222,6 +222,7 @@ window.STORE_SALES = {
     ["2026-12-01", "Halfmoon Zamadar A60 0sl", 99999, 82999, 1],
     ["2026-12-01", "Olympus A80 0sl", 1549999, 1300000, 1],
     ["2026-12-01", "Shinkita A74 0sl", 489999, 418888, 1],
-    ["2026-12-01", "Dark Guise LUK 3 (old, worn)", 4699, null, 1]
+    ["2026-12-01", "Dark Guise LUK 3 (old, worn)", 4699, null, 1],
+    ["2026-12-01", "Fairy Wing (quest reward)", 59999, 0, 1]
   ]
 };

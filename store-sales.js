@@ -228,6 +228,7 @@ window.STORE_SALES = {
     ["2026-12-01", "Fairy Wing (quest reward)", 59999, 0, 1],
     ["2026-12-01", "Pink-Flowered Earrings CDMG 5 DEX 4", 229999, 155555, 1],
     ["2026-12-01", "Cape Accuracy Scroll: Lesser", 46733, 40000, 5],
-    ["2026-12-01", "Magical Destruction Bow W68 7sl", 469999, 399998, 1]
+    ["2026-12-01", "Magical Destruction Bow W68 7sl", 469999, 399998, 1],
+    ["2026-12-01", "Cape Accuracy Scroll: Lesser", 46999, 40000, 1]
   ]
 };

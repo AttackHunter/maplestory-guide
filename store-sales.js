@@ -240,6 +240,7 @@ window.STORE_SALES = {
     ["2026-12-02", "Cape Accuracy Scroll: Lesser", 46999, 40000, 3],
     ["2026-12-02", "Steel Slain A36 0sl", 299999, 250000, 1],
     ["2026-12-02", "Red Whip A55 7sl", 99999, 80000, 1],
-    ["2026-12-02", "Cape Accuracy Scroll: Lesser", 46999, 40000, 2]
+    ["2026-12-02", "Cape Accuracy Scroll: Lesser", 46999, 40000, 2],
+    ["2026-12-02", "Jeweled Katar", 19999, 49999, 1]
   ]
 };

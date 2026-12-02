@@ -238,6 +238,7 @@ window.STORE_SALES = {
     ["2026-12-01", "Pansy Earrings LUK 6 CDMG 3", 389999, 349999, 1],
     ["2026-12-02", "Red Whip A54 7sl", 74999, 55555, 1],
     ["2026-12-02", "Cape Accuracy Scroll: Lesser", 46999, 40000, 3],
-    ["2026-12-02", "Steel Slain A36 0sl", 299999, 250000, 1]
+    ["2026-12-02", "Steel Slain A36 0sl", 299999, 250000, 1],
+    ["2026-12-02", "Red Whip A55 7sl", 99999, 80000, 1]
   ]
 };

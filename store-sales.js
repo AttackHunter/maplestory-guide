@@ -262,6 +262,8 @@ window.STORE_SALES = {
     ["2026-12-04", "Wolbi Throwing Stars (500)", 2999, 1000, 1],
     ["2026-12-04", "Blue Calas INT 11 10sl", 239999, 180000, 1],
     ["2026-12-04", "Ramling Slippers", 159999, 122222, 2],
-    ["2026-12-04", "Two-Handed Weapon Crafting Catalyst", 59999, 0, 1]
+    ["2026-12-04", "Two-Handed Weapon Crafting Catalyst", 59999, 0, 1],
+    ["2026-12-04", "Alien Mug", 269999, 245000, 1],
+    ["2026-12-04", "Eye Scar", 234999, 222222, 1]
   ]
 };

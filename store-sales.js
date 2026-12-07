@@ -275,7 +275,6 @@ window.STORE_SALES = {
     ["2026-12-07", "Shinkita, W.ATK 68, 7 slots", 319999, 250000, 1],
     ["2026-12-07", "Vaulter 2000, W.ATK 68, 0 slots", 219999, 150000, 1],
     ["2026-12-07", "Wolbi Throwing Stars (500)", 99999, 1000, 1],
-    ["2026-12-07", "Cape Accuracy Scroll: Lesser", 47999, 40000, 6],
-    ["2026-12-07", "Wolbi Throwing Stars (500)", 2999, 1000, 1]
+    ["2026-12-07", "Cape Accuracy Scroll: Lesser", 49999, 40000, 6]
   ]
 };

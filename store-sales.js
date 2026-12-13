@@ -311,6 +311,6 @@ window.STORE_SALES = {
     ["2026-12-13", "Arc Staff, M.ATT 72, clean", 109999, 55555, 1],
     ["2026-12-13", "Work Gloves, CRIT 2, 4 slots", 49999, 12999, 1],
     ["2026-12-13", "Red China, STR 6, 7 slots", 74999, 19999, 1],
-    ["2026-12-13", "Blade of Harmony, W.ATT 79, 0 slots", 519999, 390000, 1]
+    ["2026-12-13", "Blade of Harmony, W.ATT 79, 0 slots", 549999, 390000, 1]
   ]
 };

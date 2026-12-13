@@ -295,6 +295,6 @@ window.STORE_SALES = {
     ["2026-12-13", "Dark Crusader Chainmail (M), STR 12, 0 slots", 239999, 212000, 1],
     ["2026-12-13", "Olympus, W.ATT 75, 0 slots", 169999, 110000, 1],
     ["2026-12-13", "Pink-Flowered Earrings, CDMG 5, 2 slots", 44999, 40000, 1],
-    ["2026-12-13", "Pink-Flowered Earrings, LUK 4, CDMG 5, 0 slots", 219999, 150000, 1]
+    ["2026-12-13", "Pink-Flowered Earrings, LUK 4, CDMG 5, 0 slots", 229999, 189999, 1]
   ]
 };

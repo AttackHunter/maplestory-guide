@@ -299,6 +299,6 @@ window.STORE_SALES = {
     ["2026-12-13", "Cape Accuracy Scroll: Lesser", 47999, 40000, 4],
     ["2026-12-13", "Sabretooth, W.ATT 70, 0 slots", 239999, 180000, 1],
     ["2026-12-13", "Dark Crusader Chainmail (M), STR 12, 0 slots", 239999, 199999, 1],
-    ["2026-12-13", "Heckler, W.ATT 68, 0 slots", 99999, 130000, 1]
+    ["2026-12-13", "Heckler, W.ATT 68, 0 slots", 189999, 130000, 1]
   ]
 };

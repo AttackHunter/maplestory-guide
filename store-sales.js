@@ -306,6 +306,7 @@ window.STORE_SALES = {
     ["2026-12-13", "Dark Trigger, Speed 7", 104999, 70000, 1],
     ["2026-12-13", "Pan Lid, ACC 7, 0 slots", 249999, 165555, 1],
     ["2026-12-13", "Pink-Flowered Earrings, LUK 4, CDMG 5", 219999, 150000, 1],
-    ["2026-12-13", "Brown China Pants, LUK 4", 99999, 60000, 1]
+    ["2026-12-13", "Brown China Pants, LUK 4", 99999, 60000, 1],
+    ["2026-12-13", "Wolbi Throwing Stars (lot)", 99999, 0, 1]
   ]
 };

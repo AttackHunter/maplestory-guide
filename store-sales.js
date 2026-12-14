@@ -318,6 +318,6 @@ window.STORE_SALES = {
     ["2026-12-14", "Olympus, W.ATT 76, 0 slots", 249999, 210000, 1],
     ["2026-12-14", "Olympus, W.ATT 76, 0 slots", 289999, 210000, 1],
     ["2026-12-14", "Wolbi Throwing Stars (500)", 2999, 1000, 6],
-    ["2026-12-14", "Cape Accuracy Lesser", 49999, 40000, 5]
+    ["2026-12-14", "Cape Accuracy Scroll: Lesser", 49999, 40000, 5]
   ]
 };

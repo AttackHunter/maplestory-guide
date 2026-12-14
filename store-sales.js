@@ -321,6 +321,7 @@ window.STORE_SALES = {
     ["2026-12-14", "Cape Accuracy Scroll: Lesser", 49999, 40000, 5],
     ["2026-12-14", "Pan Lid, W.DEF 55, 0 slots", 229999, 180000, 1],
     ["2026-12-14", "Cape Accuracy Scroll: Lesser", 49999, 40000, 3],
-    ["2026-12-14", "Halfmoon Zamadar, W.ATT 63, 0 slots", 199999, 150000, 1]
+    ["2026-12-14", "Halfmoon Zamadar, W.ATT 63, 0 slots", 199999, 150000, 1],
+    ["2026-12-14", "Dark Clench, ACC 7, CRIT 3, 5 slots", 189999, 100000, 1]
   ]
 };

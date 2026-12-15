@@ -330,6 +330,7 @@ window.STORE_SALES = {
     ["2026-12-15", "Cape Accuracy Scroll: Lesser", 49999, 40000, 4],
     ["2026-12-15", "Olympus, W.ATT 71, 5 slots", 89999, 19999, 1],
     ["2026-12-15", "Red Starry Bandana, STR 3, 7 slots", 179999, 115000, 1],
-    ["2026-12-15", "Dark Clench, ACC 6, CRIT 3", 149999, 99999, 1]
+    ["2026-12-15", "Dark Clench, ACC 6, CRIT 3", 149999, 99999, 1],
+    ["2026-12-15", "Cape Accuracy Scroll: Lesser", 49999, 40000, 3]
   ]
 };

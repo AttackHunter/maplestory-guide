@@ -349,6 +349,7 @@ window.STORE_SALES = {
     ["2026-12-16", "Cape Accuracy Scroll: Lesser", 49999, 40000, 1],
     ["2026-12-16", "Brown China top, LUK 4, 7 slots", 99999, 49999, 1],
     ["2026-12-16", "Ribboned Pig Headband, ACC 12, 0 slots", 229999, 149999, 1],
-    ["2026-12-16", "Pan Lid, ACC 7, 0 slots", 239999, 149999, 1]
+    ["2026-12-16", "Pan Lid, ACC 7, 0 slots", 239999, 149999, 1],
+    ["2026-12-16", "Red Sauna Robe, LUK 7", 159999, 120000, 1]
   ]
 };

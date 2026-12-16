@@ -359,6 +359,6 @@ window.STORE_SALES = {
     ["2026-12-16", "Cape Accuracy Scroll: Lesser", 49999, 40000, 1],
     ["2026-12-16", "Dark Avenger, LUK 12, 0 slots", 319999, 238888, 1],
     ["2026-12-16", "Steel Slain, W.ATT 32, 3 slots", 149999, 89999, 1],
-    ["2026-12-16", "Adamantium Avarice, W.ATT 33, Crit 1, 5 slots", 529999, 499999, 1]
+    ["2026-12-16", "Adamantium Avarice, W.ATT 33, Crit 1, 5 slots", 515999, 499999, 1]
   ]
 };

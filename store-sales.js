@@ -342,6 +342,6 @@ window.STORE_SALES = {
     ["2026-12-15", "Cape Accuracy Scroll: Lesser", 49999, 40000, 1],
     ["2026-12-15", "Cape Accuracy Scroll: Lesser", 49999, 40000, 1],
     ["2026-12-15", "Red Sauna Robe, LUK 7", 239999, 150000, 1],
-    ["2026-12-16", "Halfmoon Zamadar, W.ATT 63, 0 slots", 184999, 142999, 1]
+    ["2026-12-16", "Halfmoon Zamadar, W.ATT 63, 0 slots", 199999, 130000, 1]
   ]
 };

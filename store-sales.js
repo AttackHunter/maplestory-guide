@@ -348,6 +348,6 @@ window.STORE_SALES = {
     ["2026-12-16", "Cape Accuracy Scroll: Lesser", 49999, 40000, 1],
     ["2026-12-16", "Cape Accuracy Scroll: Lesser", 49999, 40000, 1],
     ["2026-12-16", "Brown China top, LUK 4, 7 slots", 99999, 49999, 1],
-    ["2026-12-16", "Ribboned Pig Headband, ACC 12, 0 slots", 249999, 149999, 1]
+    ["2026-12-16", "Ribboned Pig Headband, ACC 12, 0 slots", 229999, 149999, 1]
   ]
 };

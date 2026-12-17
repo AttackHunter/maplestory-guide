@@ -365,6 +365,6 @@ window.STORE_SALES = {
     ["2026-12-16", "Steel Avarice, W.ATT 37, 0 slots", 489999, 398000, 1],
     ["2026-12-16", "Brown Sonata, ACC 7, LUK 5", 599999, 400000, 1],
     ["2026-12-16", "Yellow Starry Bandana, ACC 10", 349999, 230000, 1],
-    ["2026-12-17", "Blue Justice Cape, ACC 7", 149999, 69999, 1]
+    ["2026-12-16", "Blue Justice Cape, ACC 7", 149999, 69999, 1]
   ]
 };

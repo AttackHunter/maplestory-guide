@@ -371,9 +371,9 @@ window.STORE_SALES = {
     ["2026-12-16", "Brown China Pants, LUK 4", 92999, 55000, 1],
     ["2026-12-17", "Skull Shield, clean", 83999, 45000, 1],
     ["2026-12-17", "Cape Accuracy Scroll: Lesser", 49999, 40000, 2],
-    ["2026-12-18", "Work Gloves, Crit Rate 2, 4 slots", 47999, 29999, 1],
+    ["2026-12-18", "Work Gloves, Crit Rate 2, 4 slots", 49999, 29999, 1],
     ["2026-12-18", "Bronze Crusader Helm, DEX 5, ACC 12", 159999, 104444, 1],
     ["2026-12-18", "Bazlud, W.ATT 72, 0 slots", 214999, 150000, 1],
-    ["2026-12-18", "Work Gloves, Crit Rate 2, 4 slots", 47999, 29999, 1]
+    ["2026-12-18", "Work Gloves, Crit Rate 2, 4 slots", 49999, 29999, 1]
   ]
 };

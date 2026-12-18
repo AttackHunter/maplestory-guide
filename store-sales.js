@@ -370,6 +370,7 @@ window.STORE_SALES = {
     ["2026-12-16", "Green China, DEX 5", 219999, 160000, 1],
     ["2026-12-16", "Brown China Pants, LUK 4", 92999, 55000, 1],
     ["2026-12-17", "Skull Shield, clean", 83999, 45000, 1],
-    ["2026-12-17", "Cape Accuracy Scroll: Lesser", 49999, 40000, 2]
+    ["2026-12-17", "Cape Accuracy Scroll: Lesser", 49999, 40000, 2],
+    ["2026-12-18", "Work Gloves, Crit Rate 2, 4 slots", 47999, 29999, 1]
   ]
 };

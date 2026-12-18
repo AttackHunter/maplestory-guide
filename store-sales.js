@@ -376,6 +376,7 @@ window.STORE_SALES = {
     ["2026-12-18", "Bronze Crusader Helm, DEX 5, ACC 12", 159999, 104444, 1],
     ["2026-12-18", "Bazlud, W.ATT 72, 0 slots", 214999, 150000, 1],
     ["2026-12-18", "Work Gloves, Crit Rate 2, 4 slots", 49999, 29999, 1],
-    ["2026-12-18", "Olympus, W.ATT 74, 0 slots", 89999, 60000, 1]
+    ["2026-12-18", "Olympus, W.ATT 74, 0 slots", 89999, 60000, 1],
+    ["2026-12-18", "Red Sauna Robe, STR 4, 8 slots", 228999, 190000, 1]
   ]
 };

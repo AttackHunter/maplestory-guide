@@ -126,11 +126,25 @@ nav.tabs {
 nav.tabs .wrap { display: flex; gap: 4px; flex-wrap: wrap; row-gap: 0; }
 nav.tabs button {
   appearance: none; border: 0; background: none; color: var(--muted);
-  font: inherit; font-weight: 600; padding: 12px 14px; cursor: pointer; white-space: nowrap;
+  font: inherit; font-weight: 600; padding: 12px 11px; cursor: pointer; white-space: nowrap;
   border-bottom: 3px solid transparent;
 }
 nav.tabs button:hover { color: var(--text); }
 nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--tc, var(--maple)); }
+nav.tabs .tab-menu { position: relative; }
+nav.tabs .menu-btn .caret { font-size: 0.75em; margin-left: 2px; }
+nav.tabs .menu-btn.on { color: var(--text); border-bottom-color: var(--tc, var(--maple)); }
+nav.tabs .menu-btn .dot { background: var(--tc, var(--muted)); }
+nav.tabs .menu-list {
+  position: absolute; top: 100%; left: 0; z-index: 20; min-width: 200px;
+  display: flex; flex-direction: column; padding: 6px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+nav.tabs .menu-list[hidden] { display: none; }
+nav.tabs .menu-list button { text-align: left; padding: 9px 12px; border-bottom: 0; border-left: 3px solid transparent; border-radius: 6px; }
+nav.tabs .menu-list button:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+nav.tabs .menu-list button[aria-selected="true"] { border-left-color: var(--tc); background: color-mix(in srgb, var(--tc) 14%, transparent); }
 nav.tabs .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--tc); margin-right: 7px; vertical-align: 1px; }
 
 main { padding: 24px 0 64px; }
@@ -447,24 +461,29 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
 <nav class="tabs" aria-label="Sections">
   <div class="wrap" role="tablist">
     <button role="tab" data-tab="overview" style="--tc: var(--maple)"><span class="dot"></span>Overview</button>
-    <button role="tab" data-tab="bandit" style="--tc: var(--bandit)"><span class="dot"></span>Bandit</button>
-    <button role="tab" data-tab="assassin" style="--tc: var(--assassin)"><span class="dot"></span>Assassin</button>
-    <button role="tab" data-tab="il" style="--tc: var(--il)"><span class="dot"></span>I/L Wizard</button>
-    <button role="tab" data-tab="fighter" style="--tc: var(--fighter)"><span class="dot"></span>Fighter</button>
-    <button role="tab" data-tab="page" style="--tc: var(--page)"><span class="dot"></span>Page</button>
-    <button role="tab" data-tab="spearman" style="--tc: var(--spearman)"><span class="dot"></span>Spearman</button>
-    <button role="tab" data-tab="fp" style="--tc: var(--fp)"><span class="dot"></span>F/P Wizard</button>
-    <button role="tab" data-tab="cleric" style="--tc: var(--cleric)"><span class="dot"></span>Cleric</button>
-    <button role="tab" data-tab="hunter" style="--tc: var(--hunter)"><span class="dot"></span>Hunter</button>
-    <button role="tab" data-tab="xbow" style="--tc: var(--xbow)"><span class="dot"></span>Crossbowman</button>
+    <div class="tab-menu">
+      <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><span class="dot"></span><span class="menu-label">Classes</span> <span class="caret" aria-hidden="true">&#9662;</span></button>
+      <div class="menu-list" role="group" aria-label="Classes" hidden>
+        <button role="tab" data-tab="bandit" style="--tc: var(--bandit)"><span class="dot"></span>Bandit</button>
+        <button role="tab" data-tab="assassin" style="--tc: var(--assassin)"><span class="dot"></span>Assassin</button>
+        <button role="tab" data-tab="il" style="--tc: var(--il)"><span class="dot"></span>I/L Wizard</button>
+        <button role="tab" data-tab="fighter" style="--tc: var(--fighter)"><span class="dot"></span>Fighter</button>
+        <button role="tab" data-tab="page" style="--tc: var(--page)"><span class="dot"></span>Page</button>
+        <button role="tab" data-tab="spearman" style="--tc: var(--spearman)"><span class="dot"></span>Spearman</button>
+        <button role="tab" data-tab="fp" style="--tc: var(--fp)"><span class="dot"></span>F/P Wizard</button>
+        <button role="tab" data-tab="cleric" style="--tc: var(--cleric)"><span class="dot"></span>Cleric</button>
+        <button role="tab" data-tab="hunter" style="--tc: var(--hunter)"><span class="dot"></span>Hunter</button>
+        <button role="tab" data-tab="xbow" style="--tc: var(--xbow)"><span class="dot"></span>Crossbowman</button>
+      </div>
+    </div>
     <button role="tab" data-tab="kpq" style="--tc: var(--maple)"><span class="dot"></span>Kerning PQ</button>
     <button role="tab" data-tab="cash" style="--tc: var(--maple)"><span class="dot"></span>Cash Shop</button>
     <button role="tab" data-tab="market" style="--tc: var(--maple)"><span class="dot"></span>Market</button>
     <button role="tab" data-tab="farm" style="--tc: var(--maple)"><span class="dot"></span>Farming</button>
     <button role="tab" data-tab="money" style="--tc: var(--ok)"><span class="dot"></span>Make money</button>
     <!-- my-store --><button role="tab" data-tab="store" style="--tc: var(--ok)"><span class="dot"></span>My store</button><!-- /my-store -->
-    <button role="tab" data-tab="bosses" style="--tc: var(--bandit)"><span class="dot"></span>Boss timers</button>
-    <button role="tab" data-tab="launch" style="--tc: var(--maple)"><span class="dot"></span>Launch &amp; 70+</button>
+    <button role="tab" data-tab="bosses" style="--tc: var(--bandit)"><span class="dot"></span>Bosses</button>
+    <button role="tab" data-tab="launch" style="--tc: var(--maple)"><span class="dot"></span>70+ plan</button>
   </div>
 </nav>
 
@@ -4148,16 +4167,37 @@ CLASSES_ADD["xbow"] = {
   var TABS = Array.prototype.map.call(document.querySelectorAll("nav.tabs button[data-tab]"), function (b) { return b.getAttribute("data-tab"); });
   function show(tab) {
     if (TABS.indexOf(tab) < 0) tab = "overview";
-    document.querySelectorAll("nav.tabs button").forEach(function (b) {
-      b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === tab));
+    var picked = null;
+    document.querySelectorAll("nav.tabs button[data-tab]").forEach(function (b) {
+      var on = b.getAttribute("data-tab") === tab;
+      b.setAttribute("aria-selected", String(on));
+      if (on && b.closest(".menu-list")) picked = b;
     });
+    var mb = document.querySelector("nav.tabs .menu-btn");
+    if (mb) {
+      mb.classList.toggle("on", !!picked);
+      mb.style.setProperty("--tc", picked ? picked.style.getPropertyValue("--tc") : "");
+      mb.querySelector(".menu-label").textContent = picked ? picked.textContent : "Classes";
+    }
     document.querySelectorAll("section.tab").forEach(function (s) {
       s.classList.toggle("active", s.id === "tab-" + tab);
     });
     store.set("tab", tab);
   }
-  document.querySelectorAll("nav.tabs button").forEach(function (b) {
+  var menuBtn = document.querySelector("nav.tabs .menu-btn"), menuList = document.querySelector("nav.tabs .menu-list");
+  function menuOpen(open) {
+    if (!menuBtn) return;
+    menuList.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", function (e) { e.stopPropagation(); menuOpen(menuList.hidden); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".tab-menu")) menuOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") menuOpen(false); });
+  }
+  document.querySelectorAll("nav.tabs button[data-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
+      menuOpen(false);
       var t = b.getAttribute("data-tab");
       if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
       show(t);

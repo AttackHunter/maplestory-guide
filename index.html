@@ -1119,7 +1119,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
 
   // ---------- shared thief data ----------
   var THIEF_SKILLS = [
-    ["Lucky Seven", 20, "Throws 2 stars, damage from LUK"],
+    ["Lucky Seven", 20, "Throws 2 stars, damage from LUK. 130% at max since 9 December (was 140%)"],
     ["Keen Eyes", 15, "Claw range. Needs Nimble Body 3"],
     ["Nimble Body", 15, "Accuracy and avoid"],
     ["Double Stab", 20, "2-hit dagger attack"],
@@ -1181,20 +1181,20 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
     { lv: 15, name: "Steel Titans", atk: "13", req: "15 DEX. Cutthroat Manny's shop in Kerning, or Weaponcrafting 3" },
     { lv: 20, name: "Steel Igor", atk: "17", req: "20 DEX. Manny's shop, or Weaponcrafting 4" },
     { lv: 25, name: "Meba", atk: "19", req: "25 DEX. Manny's shop, or Weaponcrafting 5" },
-    { lv: 30, name: "Adamantium Guards", atk: "23", req: "30 DEX, 65 LUK. Weaponcrafting 6 (no shop sells a level 30 claw)" },
-    { lv: 35, name: "Dark Guardian", atk: "26", req: "Weaponcrafting 7" },
-    { lv: 40, name: "Steel Avarice", atk: "28", req: "40 DEX, 85 LUK. Weaponcrafting 8" },
-    { lv: 50, name: "Dark Slain (or Steel, Blood, Sapphire Slain)", atk: "34", req: "50 DEX, 105 LUK. Free Market or drops: the Weaponcrafting 10 recipe is above the crafting cap of 9" },
-    { lv: 60, name: "Dark Gigantic", atk: "41", req: "Free Market, drops" },
-    { lv: 70, name: "Black Scarab", atk: "47", req: "70 DEX. Free Market, drops" }
+    { lv: 30, name: "Steel Guards", atk: "22", req: "30 DEX, 65 LUK. Or craft Adamantium Guards (23 attack) with Weaponcrafting 6" },
+    { lv: 35, name: "Bronze Guardian", atk: "25", req: "35 DEX, 75 LUK. Or craft Dark Guardian (26 attack) with Weaponcrafting 7" },
+    { lv: 40, name: "Steel Avarice", atk: "28", req: "40 DEX, 85 LUK. Weaponcrafting 8. The AP plan reaches 40 DEX only at 49, so it skips the level 40 claws" },
+    { lv: 50, name: "Steel Slain", atk: "34", req: "50 DEX, 105 LUK. Stone Golems drop it. The other Slains need Weaponcrafting 10, above the crafting cap of 9" },
+    { lv: 60, name: "Dark Gigantic", atk: "41", req: "60 DEX, 125 LUK. Not in the game yet: keep the level 50 claw to 70" },
+    { lv: 70, name: "Black Scarab", atk: "47", req: "70 DEX, 145 LUK. Not in the game yet" }
   ];
   var DAGGERS = [
     { lv: 30, name: "Reef Claw", atk: "48", req: "25 DEX, 60 LUK" },
     { lv: 35, name: "Halfmoon Zamadar", atk: "53", req: "Crafted" },
     { lv: 40, name: "Gephart", atk: "58", req: "35 DEX, 80 LUK" },
     { lv: 50, name: "Shinkita", atk: "68", req: "45 DEX, 100 LUK" },
-    { lv: 60, name: "Deadly Fin", atk: "78", req: "55 DEX, 120 LUK" },
-    { lv: 70, name: "Kandine", atk: "88", req: "65 DEX, 140 LUK. The plan reaches 65 DEX at level 65, so no gear needed" }
+    { lv: 60, name: "Deadly Fin", atk: "78", req: "55 DEX, 120 LUK. Not in the game yet: keep Shinkita to 70" },
+    { lv: 70, name: "Kandine", atk: "88", req: "65 DEX, 140 LUK. Not in the game yet" }
   ];
 
   function thiefLowAP(L) {
@@ -1211,8 +1211,8 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
   var CLASSES = {
     bandit: {
       name: "Bandit",
-      tagline: "Savage Blow melee. Best single-target damage, cheapest to run.",
-      lead: "<strong>+1 DEX and +4 LUK a level until 65 DEX, then all LUK.</strong> Route B's 2nd-job order is Dagger Mastery, Savage Blow, Haste, Steal. Route A maxes Haste first while still on a claw, then takes Dagger Mastery and Savage Blow after the SP reset at 40. Pick your route before level 30.",
+      tagline: "Savage Blow melee. Top single-target damage at level 70.",
+      lead: "<strong>DEX only for your next dagger, everything else into LUK:</strong> 30 DEX at 30, 35 at 40, 40 at 50 (gear adds the 5 more Shinkita needs). Route B's 2nd-job order is Dagger Mastery, Savage Blow, Haste, Steal, then Nimble Recovery. Route A maxes Haste first while still on a claw, then takes Dagger Mastery and Savage Blow after the SP reset at 40. Pick your route before level 30.",
       advanceAt30: "Talk to Dark Lord in Kerning City, take his letter to the Thief Job Instructor at Construction Site North of Kerning City, collect 30 Dark Marbles there, and bring The Proof of a Hero back to Dark Lord",
       routes: {
         A: {
@@ -1224,18 +1224,17 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
             [31, 36, "Haste +3 a level (19 at 36)"],
             [37, 37, "Haste +1 (maxed at 20), Nimble Recovery +2"],
             [38, 39, "Nimble Recovery +3 a level (8 at 39)"],
-            [40, 40, "USE THE SP RESET SCROLL. 2nd job: Dagger Mastery 20, Dagger Booster 1, Savage Blow 10. 1st job: Nimble Body 15, Disorder 6, Dark Sight 20, Double Stab 20. Switch to a dagger"],
-            [41, 43, "Savage Blow +3 a level (19 at 43). Swap Double Stab for Savage Blow around 42"],
-            [44, 44, "Savage Blow +2 (21: six hits), Haste 1"],
-            [45, 47, "Savage Blow +3 a level (maxed at 30 at 47)"]
+            [40, 40, "USE THE SP RESET SCROLL. 2nd job: Dagger Mastery 20, Dagger Booster 1, Haste 1, Savage Blow 9. 1st job: Nimble Body 15, Disorder 6, Dark Sight 20, Double Stab 20. Switch to a dagger"],
+            [41, 44, "Savage Blow +3 a level (21 at 44: six hits). Attack with Double Stab through 42, then compare the two"],
+            [45, 47, "Savage Blow +3 a level (maxed at 30 at 47). Savage Blow is clearly ahead from 50"]
           ],
           gantt: [
-            ["Haste", [[30, 37], [44, 44], [48, 54]]],
-            ["Nimble Recovery", [[37, 39], [54, 58], [71, 77]]],
+            ["Haste", [[30, 37], [40, 40], [48, 54]]],
+            ["Nimble Recovery", [[37, 39], [64, 70]]],
             ["Dagger Mastery", [[40, 40]]],
             ["Savage Blow", [[40, 47]]],
-            ["Steal", [[58, 68]]],
-            ["Dagger Booster", [[40, 40], [68, 70], [71, 77]]]
+            ["Steal", [[54, 64]]],
+            ["Dagger Booster", [[40, 40], [71, 77]]]
           ],
           markers: [[40, "SP reset"]],
           weapons: CLAWS.filter(function (w) { return w.lv <= 30; }).concat(DAGGERS.filter(function (w) { return w.lv >= 40; }).map(function (w) {
@@ -1251,17 +1250,17 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
             [31, 31, "Dagger Mastery +3"],
             [32, 32, "Dagger Mastery +2 (5), Dagger Booster 1"],
             [33, 37, "Dagger Mastery +3 a level (maxed at 20 at 37)"],
-            [38, 43, "Savage Blow +3 a level (18 at 43). Swap Double Stab for Savage Blow around 43"],
+            [38, 43, "Savage Blow +3 a level (18 at 43). Keep Double Stab as the main attack through 42; from 43 compare the two"],
             [44, 44, "Savage Blow +3 (21: six hits)"],
-            [45, 47, "Savage Blow +3 a level (maxed at 30 at 47)"]
+            [45, 47, "Savage Blow +3 a level (maxed at 30 at 47). Savage Blow is clearly ahead from 50"]
           ],
           gantt: [
             ["Haste", [[30, 30], [48, 54]]],
             ["Dagger Mastery", [[31, 37]]],
             ["Savage Blow", [[38, 47]]],
-            ["Nimble Recovery", [[54, 58], [71, 77]]],
-            ["Steal", [[58, 68]]],
-            ["Dagger Booster", [[32, 32], [68, 70], [71, 77]]]
+            ["Nimble Recovery", [[64, 70]]],
+            ["Steal", [[54, 64]]],
+            ["Dagger Booster", [[32, 32], [71, 77]]]
           ],
           markers: [],
           weapons: CLAWS.filter(function (w) { return w.lv <= 5; }).concat(
@@ -1271,54 +1270,55 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
       },
       secondShared: [
         [48, 53, "Haste +3 a level (19 at 53)"],
-        [54, 54, "Haste +1 (maxed at 20), Nimble Recovery +2"],
-        [55, 57, "Nimble Recovery +3 a level (11 at 57)"],
-        [58, 58, "Nimble Recovery +1 (12), Steal +2"],
-        [59, 67, "Steal +3 a level (29 at 67)"],
-        [68, 68, "Steal +1 (maxed at 30), Dagger Booster +2"],
-        [69, 70, "Dagger Booster +3 a level (9 at 70)"],
-        [71, 77, "Finish Nimble Recovery (20) and Dagger Booster (20)"],
+        [54, 54, "Haste +1 (maxed at 20), Steal +2"],
+        [55, 63, "Steal +3 a level (29 at 63). Recast Steal about once a minute for its Attack buff"],
+        [64, 64, "Steal +1 (maxed at 30), Nimble Recovery +2"],
+        [65, 70, "Nimble Recovery +3 a level (maxed at 20 at 70). Dagger Booster stays at 1: every level gives the same two speed stages"],
+        [71, 77, "Dagger Booster to 20: it lasts 300 s instead of 100 and costs less"],
         [78, 100, NO_USE_SP]
       ],
       secondSkills: [
         ["Dagger Mastery", 20, "Mastery +10, Crit Rate +20%, 20% chance to ignore knockback", 20],
         ["Savage Blow", 30, "Up to 6 hits at 75% each, 28 MP. Six hits from skill Lv 21", 30],
-        ["Steal", 30, "Hits 2 mobs at 180%. On a successful steal (90% at max): stuns 1.5 s, drops an item, +35 Attack for 60 s", 30],
+        ["Steal", 30, "Hits 2 mobs at 180%, 24 MP. On a successful steal (90% at max): stuns 1.5 s, may drop an item, +20 Attack for 60 s (was +35 before 9 December). Needs Haste 5", 30],
         ["Haste", 20, "Party +30 speed, +10 jump, 300 s", 20],
-        ["Nimble Recovery", 20, "At Lv 12 an evade has a 64% chance to heal 6% HP and MP, once per 30 s (Lv 20: 100%, 10%)", 12],
-        ["Dagger Booster", 20, "Attack speed +2 stages. Lv 9 lasts 180 s", 9]
+        ["Nimble Recovery", 20, "At Lv 20 an evade heals 10% HP (100% chance), once per 30 s. It stopped giving MP on 9 December", 20],
+        ["Dagger Booster", 20, "Attack speed +2 stages at every level. Lv 1 lasts 100 s, Lv 20 lasts 300 s", 1]
       ],
       ap: function (L) {
         var low = thiefLowAP(L);
         if (low) return { text: low.text, base: "DEX " + low.dex + " / LUK " + low.luk };
-        if (L <= 65) return { text: "+1 DEX, +4 LUK", base: "DEX " + L + " / LUK " + (132 + 4 * (L - 30)) };
-        if (L <= 70) return { text: "All 5 AP into LUK", base: "DEX 65 / LUK " + (272 + 5 * (L - 65)) };
-        return { text: "All LUK, unless new gear asks for DEX", base: "DEX 65 / LUK " + (297 + 5 * (L - 70)) };
+        if (L <= 39) return { text: "All 5 AP into LUK", base: "DEX 30 / LUK " + (132 + 5 * (L - 30)) };
+        if (L === 40) return { text: "All 5 AP into DEX: Gephart needs 35", base: "DEX 35 / LUK 177" };
+        if (L <= 49) return { text: "All 5 AP into LUK", base: "DEX 35 / LUK " + (177 + 5 * (L - 40)) };
+        if (L === 50) return { text: "All 5 AP into DEX: 40, plus 5 DEX from gear, for Shinkita's 45", base: "DEX 40 / LUK 222" };
+        if (L <= 68) return { text: "All 5 AP into LUK", base: "DEX 40 / LUK " + (222 + 5 * (L - 50)) };
+        if (L === 69) return { text: "+1 DEX, +4 LUK", base: "DEX 41 / LUK 316" };
+        if (L === 70) return { text: "All 5 AP into DEX", base: "DEX 46 / LUK 316" };
+        return { text: "All LUK, unless new gear asks for DEX", base: "DEX 46 / LUK " + (316 + 5 * (L - 70)) };
       },
       train: THIEF_TRAIN_LOW.concat([
-        [31, 34, "Transfer Area", "Stirge"],
-        [35, 39, "Ant Tunnel", "Zombie and Horny Mushroom"],
-        [40, 41, "Deep Ant Tunnel II", "Evil Eye"],
-        [42, 44, "The Burnt Land I or III", "Dark Axe Stump"],
-        [45, 49, "Tree Dungeon, Forest Up North IX, The Burnt Land V", "Pick maps where one Savage Blow kills"],
-        [50, 59, "Monkey Forest II, Tree Dungeon, Monkey Forest II", "Zombie Lupin, about 7,100 EXP/min at 50"],
-        [60, 100, "Forest of Evil II, or Sleepy Dungeon V when it is free", "Dark Stone Golem (Lv 58) in Sleepy V"]
+        [31, 39, "Transfer Area, Dangerous Steam, Ant Tunnel II, Dark Cave", "Forgotten Entrance III from 36"],
+        [40, 49, "Excavation Site III, The Burnt Land III, Ant Tunnel III, Forgotten Entrance II", "Forbidden Entrance from 46. Recheck your maps after the reset"],
+        [50, 59, "Tree Dungeon, Monkey Forest II, Hot Sand, Remains <Tomb> I, The Burnt Land III", "Precipice of Darkness and The End of Fleeting Light in Forgotten Hollow"],
+        [60, 100, "The Forest of Evil II, Remains <Tomb> I, Sleepy Dungeon III, Drake's Meal Table", "Another Sanctuary in Forgotten Hollow"]
       ]),
       extras: function () {
-        return "<h3>Shields</h3><p class=\"lead\">The <strong>Jurgen Wristguard</strong> gives +1 DEX and a 9.7% Guard. Pan Lid is the cheap one.</p>" +
+        return "<h3>Shields</h3><p class=\"lead\">The <strong>Manhole Cover</strong> (warriors and thieves) has the best Guard, 10.1%. The <strong>Jurgen Wristguard</strong> gives +1 DEX and a 9.7% Guard. Pan Lid is the cheap one.</p>" +
           "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
           "<li>Pick maps where one Savage Blow kills, not maps that match your level.</li>" +
-          "<li>Stay on DEX daggers. The STR versions swing a bit faster, but Golden River needs 65 STR (gear counts toward it).</li>" +
-          "<li>Steal can be retried after a failure, but each mob can only be robbed once. Open boss fights with Steal for the +35 Attack.</li>" +
-          "<li>A female thief gets the Dark Avenger overall at 35 (+6 LUK, 10 slots). It beats the Sauna Robe (+1 all stats, 10 slots).</li>" +
+          "<li>DEX or STR daggers: at level 70 they do almost the same damage. STR daggers swing one stage faster; DEX daggers give more Accuracy and fit Thief armor, which needs DEX. Golden River needs 65 STR.</li>" +
+          "<li>When both attacks need the same number of hits, use Double Stab: it is faster and costs less MP than Savage Blow.</li>" +
+          "<li>Steal can be retried after a failure, but once a mob drops loot it cannot be robbed again. Open boss fights with Steal for the +20 Attack.</li>" +
+          "<li>A female thief gets the Dark Avenger overall at 35 (+6 LUK, 10 slots). It beats the Sauna Robe (+1 all stats, 10 slots), but NiaMeowDB lists it as unobtainable in v3.0, so buy one only if you see it.</li>" +
           "</ul></div>";
       }
     },
 
     assassin: {
       name: "Assassin",
-      tagline: "Lucky Seven from 400 px. Safest of the three, pays for stars.",
-      lead: "<strong>+1 DEX and +4 LUK every level</strong>, which lands exactly on the 70 DEX the level 70 claw needs. <strong>Max Claw Mastery before Critical Throw:</strong> it raises Lucky Seven's minimum hit so kills become guaranteed, and it saves stars.",
+      tagline: "Lucky Seven from 400 px. Ranged single target, pays for stars.",
+      lead: "<strong>DEX only for your next claw, everything else into LUK:</strong> 30 DEX at 30, 35 at 35, 45 at 50 (gear adds the 5 more Steel Slain needs). <strong>Max Claw Mastery before Critical Throw:</strong> it raises Lucky Seven's minimum hit so kills become guaranteed, and it saves stars.",
       advanceAt30: "Talk to Dark Lord in Kerning City, take his letter to the Thief Job Instructor at Construction Site North of Kerning City, collect 30 Dark Marbles there, and bring The Proof of a Hero back to Dark Lord",
       first: { steps: L7_STEPS, gantt: L7_GANTT, final: L7_FINAL },
       second: [
@@ -1329,11 +1329,10 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
         [38, 47, "Critical Throw +3 a level (maxed at 30 at 47)"],
         [48, 53, "Haste +3 a level (19 at 53)"],
         [54, 54, "Haste +1 (maxed at 20), Claw Booster +2 (3)"],
-        [55, 56, "Claw Booster +3 a level (9 at 56)"],
-        [57, 62, "Critical Recovery +3 a level (18 at 62)"],
-        [63, 63, "Critical Recovery +2 (maxed at 20), Claw Booster +1 (10)"],
-        [64, 66, "Claw Booster +3 a level (19 at 66)"],
-        [67, 67, "Claw Booster +1 (maxed at 20), Drain +2"],
+        [55, 59, "Claw Booster +3 a level (18 at 59)"],
+        [60, 60, "Claw Booster +2 (maxed at 20), Critical Recovery 1"],
+        [61, 66, "Critical Recovery +3 a level (19 at 66)"],
+        [67, 67, "Critical Recovery +1 (maxed at 20), Drain +2"],
         [68, 70, "Drain +3 a level (11 at 70). Drain is for healing; keep attacking with Lucky Seven"],
         [71, 77, "Drain to 30"],
         [78, 100, NO_USE_SP]
@@ -1341,9 +1340,9 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
       gantt: [
         ["Haste", [[30, 30], [48, 54]]],
         ["Claw Mastery", [[31, 37]]],
-        ["Claw Booster", [[32, 32], [54, 56], [63, 67]]],
+        ["Claw Booster", [[32, 32], [54, 60]]],
         ["Critical Throw", [[38, 47]]],
-        ["Critical Recovery", [[57, 63]]],
+        ["Critical Recovery", [[60, 67]]],
         ["Drain", [[67, 77]]]
       ],
       markers: [],
@@ -1351,46 +1350,51 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
         ["Claw Mastery", 20, "Mastery +10, Attack +20, 25% chance to get a star back", 20],
         ["Critical Throw", 30, "Crit Rate +15%, Crit Damage +35%", 30],
         ["Haste", 20, "Party +30 speed, +10 jump, 300 s", 20],
-        ["Claw Booster", 20, "Attack speed +2 stages, 300 s. Needs Claw Mastery 5", 20],
-        ["Critical Recovery", 20, "Crits heal 10% HP and MP, every 30 s at most", 20],
+        ["Claw Booster", 20, "Attack speed +2 stages at every level. Lv 1 lasts 100 s, Lv 20 lasts 300 s. Needs Claw Mastery 5", 20],
+        ["Critical Recovery", 20, "Crits heal 10% HP, every 30 s at most. It stopped giving MP on 9 December", 20],
         ["Drain", 30, "200% damage at Lv 11, 5% chance to absorb 8% as HP (240%, 12%, 15% at Lv 30)", 11]
       ],
       ap: function (L) {
         var low = thiefLowAP(L);
         if (low) return { text: low.text, base: "DEX " + low.dex + " / LUK " + low.luk };
-        if (L <= 70) return { text: "+1 DEX, +4 LUK", base: "DEX " + L + " / LUK " + (132 + 4 * (L - 30)) };
-        return { text: "All LUK, unless a new claw asks for DEX", base: "DEX 70 / LUK " + (292 + 5 * (L - 70)) };
+        if (L <= 34) return { text: "All 5 AP into LUK", base: "DEX 30 / LUK " + (132 + 5 * (L - 30)) };
+        if (L === 35) return { text: "All 5 AP into DEX: Bronze Guardian needs 35", base: "DEX 35 / LUK 152" };
+        if (L <= 48) return { text: "All 5 AP into LUK", base: "DEX 35 / LUK " + (152 + 5 * (L - 35)) };
+        if (L <= 50) return { text: "All 5 AP into DEX: 45, plus 5 DEX from gear, for Steel Slain's 50", base: "DEX " + (35 + 5 * (L - 48)) + " / LUK 217" };
+        if (L <= 69) return { text: "All 5 AP into LUK", base: "DEX 45 / LUK " + (217 + 5 * (L - 50)) };
+        if (L === 70) return { text: "+4 DEX, +1 LUK", base: "DEX 49 / LUK 313" };
+        return { text: "All LUK, unless a new claw asks for DEX", base: "DEX 49 / LUK " + (313 + 5 * (L - 70)) };
       },
       weapons: CLAWS,
       train: THIEF_TRAIN_LOW.concat([
-        [31, 39, "Transfer Area", "Stirge, 1-hit kills, about 3,100 EXP/min"],
-        [40, 49, "Ant Tunnel Park, Deep Ant Tunnel II", "Zombie and Horny Mushrooms, Evil Eye"],
-        [50, 64, "Monkey Forest II, Tree Dungeon", "Zombie Lupin and Lupin, about 5,300 EXP/min"],
-        [65, 100, "Forest of Evil II", "Nothing better on Victoria past the 60s"]
+        [31, 39, "Transfer Area, Dangerous Steam, Ant Tunnel II, Dark Cave", "Forgotten Entrance III from 36"],
+        [40, 49, "Ant Tunnel Park, Deep Ant Tunnel II, Ant Tunnel III, Forgotten Entrance II", "Forbidden Entrance from 46"],
+        [50, 59, "Tree Dungeon, Forest Up North IX, The Burnt Land IV, Monkey Forest II, The Cave of Evil Eye II", "Precipice of Darkness and The End of Fleeting Light in Forgotten Hollow"],
+        [60, 100, "Monkey Forest II, Tree Dungeon, Monkey Forest II, The Forest of Evil II, The Burnt Land III", "Another Sanctuary in Forgotten Hollow"]
       ]),
       extras: function () {
         var stars = [
-          ["Subi", 15, "500", "0.3"], ["Wolbi", 17, "500", "0.4"], ["Mokbi", 19, "700", "0.5"], ["Kumbi", 21, "700", "0.6"],
-          ["Tobi", 23, "1,000", "0.7"], ["Steely", 25, "1,000", "0.8"], ["Ilbi", 27, "800", "0.9"], ["Hwabi", 29, "800", "1.0"]
+          ["Subi", 15, "500", "0.5"], ["Wolbi", 17, "500", "0.7"], ["Mokbi", 19, "700", "1.0"], ["Kumbi", 21, "700", "1.2"],
+          ["Tobi", 23, "1,000", "1.5"], ["Steely", 25, "1,000", "1.8"], ["Ilbi", 27, "800", "2.2"], ["Hwabi", 29, "800", "2.5"]
         ];
         var rows = stars.map(function (s) {
           return "<tr" + (s[0] === "Tobi" ? " class=\"hl\"" : "") + "><td><strong>" + s[0] + "</strong></td><td class=\"num\">" + s[1] + "</td><td class=\"num\">" + s[2] + "</td><td class=\"num\">" + s[3] + " mesos</td></tr>";
         }).join("");
-        return "<h3>Throwing stars</h3><p class=\"lead\">Recharging is cheap. The real cost is stars lost: about 2,700 an hour with max Claw Mastery, against 3,600 without. Only Subi (any grocer) and Wolbi (Max in the Kerning Civic Center, from the Helpful Stranger citizenship grade) are sold in shops; Mokbi and up come from the Free Market. There, <strong>Tobi is the value pick</strong> for its 1,000 stack; move to Steely or Ilbi once the mesos are there.</p>" +
+        return "<h3>Throwing stars</h3><p class=\"lead\">Recharging got about twice as dear on 9 December. At one Lucky Seven every 2 seconds you lose about 2,700 stars an hour with max Claw Mastery, against 3,600 without, and recharging them costs about 1,350 mesos an hour on Subi and 6,750 on Hwabi. Only Subi (any grocer) and Wolbi (Max in the Kerning Civic Center, from the Helpful Stranger citizenship grade) are sold in shops; Mokbi and up come from drops or the Free Market. There, <strong>Tobi is the value pick</strong> for its 1,000 stack; move to Steely or Ilbi once the mesos are there.</p>" +
           "<div class=\"tbl-wrap\"><table><thead><tr><th>Star</th><th class=\"num\">Attack</th><th class=\"num\">Stack</th><th class=\"num\">Recharge per star</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
           "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
-          "<li>Weaponcrafting makes three of your claws: Adamantium Guards (Lv 6), Dark Guardian (Lv 7) and Steel Avarice (Lv 8), so train that profession on this character. The Slains need Weaponcrafting 10, above the cap of 9.</li>" +
+          "<li>Weaponcrafting makes three of your claws: Adamantium Guards (Lv 6), Dark Guardian (Lv 7) and Steel Avarice (Lv 8), so train that profession on this character. Steel Slain drops from Stone Golems; the other Slains need Weaponcrafting 10, above the cap of 9.</li>" +
           "<li>Every miss wastes 2 stars and 16 MP. Check your hit rate before you settle on a map.</li>" +
           "<li>Scroll gloves for Attack, not Crit Rate: five Lesser Attack scrolls give about 6.5% more damage.</li>" +
-          "<li>A female thief gets the Dark Avenger overall at 35 (+6 LUK, 10 slots). It beats the Sauna Robe (+1 all stats, 10 slots).</li>" +
+          "<li>A female thief gets the Dark Avenger overall at 35 (+6 LUK, 10 slots). It beats the Sauna Robe (+1 all stats, 10 slots), but NiaMeowDB lists it as unobtainable in v3.0, so buy one only if you see it.</li>" +
           "</ul></div>";
       }
     },
 
     il: {
       name: "Ice/Lightning Wizard",
-      tagline: "Cold Beam, then Thunder Bolt on 6 mobs. Fastest leveler, most MP potions.",
-      lead: "<strong>INT first, with LUK added on a schedule so every wand fits on time:</strong> 5 LUK at levels 20, 25 and 30, then 2 a level to 40 and 1 a level to 63. Max Cold Beam first, then Thunder Bolt from 41. Advance at 10 with Grendel the Really Old in Ellinia, and take <strong>Kerning City citizenship</strong> at 12 for its INT overall and Magic Attack glove scrolls.",
+      tagline: "Cold Beam on single mobs, Thunder Bolt on packs. Teleport, heavy MP use.",
+      lead: "<strong>INT first, LUK only when the next wand needs it:</strong> 5 LUK at levels 20, 25 and 30, then 25 LUK at 35, 30 at 40 and 40 at 50. Max Cold Beam first, then Meditation and Teleport. Thunder Bolt stays at 1 until 55, because most maps spread their mobs too thin for it. Advance at 10 with Grendel the Really Old in Ellinia, and take <strong>Kerning City citizenship</strong> at 12 for its INT overall and Magic Attack glove scrolls.",
       advanceAt30: "Talk to Grendel the Really Old in Ellinia, take his letter to the Magician Job Instructor in The Forest North of Ellinia, collect 30 Dark Marbles there, and bring The Proof of a Hero back to Grendel",
       firstSkillsTable: true,
       first: {
@@ -1414,30 +1418,30 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
       },
       second: [
         [30, 30, "Teleport 1"],
-        [31, 40, "Cold Beam +3 a level (maxed at 30 at 40)"],
-        [41, 50, "Thunder Bolt +3 a level (maxed at 30 at 50)"],
-        [51, 51, "MP Eater +3"],
-        [52, 57, "Meditation +3 a level (18 at 57)"],
-        [58, 58, "Meditation +2 (maxed at 20), MP Eater +1 (4)"],
-        [59, 63, "MP Eater +3 a level (19 at 63)"],
-        [64, 64, "MP Eater +1 (maxed at 20), Teleport +2 (3)"],
-        [65, 69, "Teleport +3 a level (18 at 69)"],
-        [70, 70, "Teleport +2 (maxed at 20), Slow 1"],
+        [31, 31, "MP Eater 1, Cold Beam 1, Thunder Bolt 1 (hits up to 6 mobs for 20 MP)"],
+        [32, 40, "Cold Beam +3 a level (28 at 40). Keep Energy Bolt on neutral mobs until about 38"],
+        [41, 41, "Cold Beam +2 (maxed at 30), MP Eater +1 (2)"],
+        [42, 42, "MP Eater +1 (3, unlocks Meditation), Meditation +2"],
+        [43, 48, "Meditation +3 a level (maxed at 20 at 48)"],
+        [49, 54, "Teleport +3 a level (19 at 54)"],
+        [55, 55, "Teleport +1 (maxed at 20), Thunder Bolt +2 (3)"],
+        [56, 64, "Thunder Bolt +3 a level (maxed at 30 at 64)"],
+        [65, 70, "MP Eater to 20 (17 points), Slow 1"],
         [71, 77, "Slow to 20"],
         [78, 100, NO_USE_SP]
       ],
       gantt: [
-        ["Teleport", [[30, 30], [64, 70]]],
-        ["Cold Beam", [[31, 40]]],
-        ["Thunder Bolt", [[41, 50]]],
-        ["MP Eater", [[51, 51], [58, 64]]],
-        ["Meditation", [[52, 58]]],
+        ["Teleport", [[30, 30], [49, 55]]],
+        ["Cold Beam", [[31, 41]]],
+        ["Thunder Bolt", [[31, 31], [55, 64]]],
+        ["MP Eater", [[31, 31], [41, 42], [65, 70]]],
+        ["Meditation", [[42, 48]]],
         ["Slow", [[70, 77]]]
       ],
       markers: [],
       secondSkills: [
-        ["Cold Beam", 30, "Strong single target, slows. +25% on ice-weak mobs", 30],
-        ["Thunder Bolt", 30, "Hits up to 6 mobs, can electrocute", 30],
+        ["Cold Beam", 30, "Strong single target, 22 MP, Basic Attack 180 at max (170 before 9 December). Slows 3 s, hits through terrain. +25% on ice-weak mobs", 30],
+        ["Thunder Bolt", 30, "Hits up to 6 mobs, 40 MP, can electrocute. Beats Cold Beam once it hits 3 or more mobs", 30],
         ["Meditation", 20, "Party Magic Attack +25, 300 s", 20],
         ["MP Eater", 20, "50% chance to absorb 50% of a mob's max MP, at most once every 5 s", 20],
         ["Teleport", 20, "Blink 150 px", 20],
@@ -1452,9 +1456,16 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
           var isLukLevel = L === 20 || L === 25 || L === 30;
           return { text: isLukLevel ? "This level: all 5 AP into LUK for the next wand" : "All 5 AP into INT", base: "INT " + int_ + " / LUK " + luk };
         }
-        if (L <= 40) return { text: "+3 INT, +2 LUK", base: "INT " + (142 + 3 * (L - 30)) + " / LUK " + (20 + 2 * (L - 30)) };
-        if (L <= 63) return { text: "+4 INT, +1 LUK", base: "INT " + (172 + 4 * (L - 40)) + " / LUK " + (40 + (L - 40)) };
-        return { text: "All 5 AP into INT", base: "INT " + (264 + 5 * (L - 63)) + " / LUK 63" };
+        if (L <= 34) return { text: "All 5 AP into INT", base: "INT " + (142 + 5 * (L - 30)) + " / LUK 20" };
+        if (L === 35) return { text: "All 5 AP into LUK: Wizard Wand needs 25", base: "INT 162 / LUK 25" };
+        if (L <= 39) return { text: "All 5 AP into INT", base: "INT " + (162 + 5 * (L - 35)) + " / LUK 25" };
+        if (L === 40) return { text: "All 5 AP into LUK: Fairy Wand needs 30", base: "INT 182 / LUK 30" };
+        if (L <= 48) return { text: "All 5 AP into INT", base: "INT " + (182 + 5 * (L - 40)) + " / LUK 30" };
+        if (L <= 50) return { text: "All 5 AP into LUK: Cromi needs 40", base: "INT 222 / LUK " + (30 + 5 * (L - 48)) };
+        if (L <= 53) return { text: "All 5 AP into INT", base: "INT " + (222 + 5 * (L - 50)) + " / LUK 40" };
+        if (L === 54) return { text: "+3 INT, +2 LUK, only if you have a Thorns (level 55, needs 50 LUK with gear). If not, all INT", base: "INT 240 / LUK 42" };
+        if (L === 55) return { text: "All 5 AP into LUK, only if you have a Thorns. If not, all INT", base: "INT 240 / LUK 47" };
+        return { text: "All 5 AP into INT", base: "INT " + (240 + 5 * (L - 55)) + " / LUK 47" };
       },
       weapons: [
         { lv: 1, name: "Any beginner weapon", atk: "", req: "" },
@@ -1464,29 +1475,29 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
         { lv: 25, name: "Ice Wand", atk: "48", req: "50 INT, 15 LUK. Flora's shop" },
         { lv: 30, name: "Mithril Wand", atk: "55", req: "60 INT, 20 LUK. Arcforge 6" },
         { lv: 35, name: "Wizard Wand", atk: "62", req: "70 INT, 25 LUK. Arcforge 7" },
-        { lv: 40, name: "Fairy Wand", atk: "69", req: "80 INT, 30 LUK. Arcforge 8" },
-        { lv: 45, name: "Arc Staff", atk: "73", req: "90 INT, 40 LUK. Arcforge 9 (the crafting cap rose to 9 on 18 November), Free Market or drops" },
-        { lv: 50, name: "Cromi", atk: "83", req: "100 INT, 40 LUK. Free Market or drops (its Arcforge 10 recipe is above the cap of 9)" },
-        { lv: 55, name: "Thorns", atk: "87", req: "110 INT, 50 LUK" },
-        { lv: 60, name: "Evil Tale", atk: "97", req: "120 INT, 55 LUK" },
-        { lv: 65, name: "Evil Wings", atk: "101", req: "130 INT, 60 LUK" },
-        { lv: 70, name: "Angel Wings", atk: "111", req: "140 INT, 65 LUK. Base LUK is 63, so get 2 from gear" }
+        { lv: 40, name: "Fairy Wand", atk: "69", req: "80 INT, 30 LUK. Arcforge 8 (the recipe takes a Fairy Wing from Arwen in Ellinia)" },
+        { lv: 45, name: "Arc Staff", atk: "73", req: "90 INT, 40 LUK. Arcforge 9. Skip it: only 4 more than Fairy Wand, and it needs 40 LUK at 45" },
+        { lv: 50, name: "Cromi", atk: "83", req: "100 INT, 40 LUK. Free Market or drops (its Arcforge 10 recipe is above the cap of 9). Keep it to 70" },
+        { lv: 55, name: "Thorns", atk: "87", req: "110 INT, 50 LUK. NiaMeowDB lists it under weapons from later updates" },
+        { lv: 60, name: "Evil Tale", atk: "97", req: "120 INT, 55 LUK. Not in the game yet" },
+        { lv: 65, name: "Evil Wings", atk: "101", req: "130 INT, 60 LUK. Not in the game yet" },
+        { lv: 70, name: "Angel Wings", atk: "111", req: "140 INT, 65 LUK. Not in the game yet" }
       ],
       train: [
         [1, 9, "Maple Island, then Victoria Island", "Quests and snails. Advance at 10 with Grendel in Ellinia"],
         [10, 14, "Rain-Forest East of Henesys, Hill West", "Energy Bolt"],
         [15, 19, "Forest Up North (Tree Dungeon)", "Energy Bolt"],
         [20, 30, "Transfer Area, Line 1 Area 1, Forest Up North", "Energy Bolt"],
-        [31, 40, "Transfer Area, then The Burnt Land I", "Cold Beam on Fire Boar (weak to ice), about 4,200 EXP/min at 40"],
-        [41, 50, "Ant Tunnel IV, or Line 2 Area 2", "Thunder Bolt on mushrooms or Wraiths, about 12,000 EXP/min at 50"],
-        [51, 60, "Ant Tunnel III", "Thunder Bolt, about 19,300 EXP/min at 60"],
-        [61, 100, "Line 1 Area 2", "Thunder Bolt on Jr. Wraith and Stirge, about 24,800 EXP/min"]
+        [31, 39, "Line 1 <Area 1>, Transfer Area, Dark Cave (from 33), Damp Forest", "Cold Beam. Forgotten Entrance III from 36, but its Raffles resist ice"],
+        [40, 49, "Ant Tunnel II, Ant Tunnel III, The Land of Wild Boar II, Forgotten Entrance II", "Forbidden Entrance from 46: its Duskmanders are weak to ice"],
+        [50, 59, "Tree Dungeon, Forest Up North IX, Line 1 <Area 2>, The Burnt Land III", "Precipice of Darkness and The End of Fleeting Light (ice-weak Duskmanders)"],
+        [60, 100, "Ant Tunnel IV, Ant Tunnel III, Tree Dungeon, Forest Up North IX, Line 2 <Area 3>, Line 2 <Area 1>", "Thunder Bolt on packs. Another Sanctuary in Forgotten Hollow"]
       ],
       extras: function () {
         return "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
-          "<li><strong>Always wear a shield</strong> (wands and staves are one-handed): Pan Lid early, Esther Shield at 35 for magic defense.</li>" +
+          "<li><strong>Always wear a shield</strong> (wands and staves are one-handed). Pan Lid blocks most often (8.09% Guard); Esther Shield blocks less (5.30%) but adds 55 magic defense.</li>" +
           "<li>Thunder Bolt on packs, Cold Beam on single mobs. Casting Thunder Bolt on one mob is the classic mistake.</li>" +
-          "<li>Weak to ice: Fire Boar, Copper Drake. Weak to lightning: Iron Hog, Lorang, Clang. Fairies resist lightning; Cold Eye, Croco, Ligator and Drake resist ice. Red Drake is also weak to ice. Weak takes 25% more, resistant 25% less.</li>" +
+          "<li>Weak to ice: Fire Boar, Copper Drake, Duskmander, Red Drake. Weak to lightning: Iron Hog, Lorang, Aqumander, Echopus, Clang. Resist ice: Ligator, Cold Eye, Raffle, Aqumander, Rafflesia, Drake, Croco, Malady. Resist lightning: Fairies, Myewood. Weak takes 25% more; resistant takes 25% less and ignores the slow or stun.</li>" +
           "<li>MP Eater gets nothing from mobs with no MP: pigs, Wild Boar, Ligator, Fire Boar.</li>" +
           "<li>Orange and Lemon give 1 MP per meso, the best shop rate. Red Potion is the HP buy.</li>" +
           "<li>Every 100 damage through Magic Guard 15 costs about 90 mesos to refill. That is why the default build keeps Magic Guard at 3.</li>" +
@@ -2732,7 +2743,7 @@ CLASSES_ADD["xbow"] = {
       }).join("") + "</tbody></table></div>";
     html += "<h3>When to spend it</h3><div class=\"card\">" + gantt(p.gantt, 30, 77, L, p.markers) + "</div>";
     if (key === "bandit" && route === "A") {
-      html += "<p class=\"small muted\">The reset at 40 wipes the Haste and Nimble Recovery you bought in your 30s. You level both again later. 1st job after the reset: Nimble Body 15, Disorder 6, Dark Sight 20, Double Stab 20.</p>";
+      html += "<p class=\"small muted\">The reset at 40 wipes the Haste and Nimble Recovery you bought in your 30s. Haste 1 goes back in at the reset, and you level both again later. 1st job after the reset: Nimble Body 15, Disorder 6, Dark Sight 20, Double Stab 20.</p>";
     }
 
     // weapons + training

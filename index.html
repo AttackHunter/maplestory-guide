@@ -1056,7 +1056,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
   <p class="lead"><strong>Levels 70 to 90 take about 72 million EXP, a bit over twice everything from 1 to 70. Level 90 to 100 is a wall: about 18 billion EXP.</strong> Classic uses the old pre-Big Bang EXP table up to level 89, then each level costs 2.1 times the one before; level 99 alone is about 9.5 billion. That comes from the release client's own EXP formula. In the 60s, Camp 3 and Remains &lt;Tomb&gt; IV past the Excavation Site carry Victoria Island: their Officer Skeletons (Lv 63) come back with every wave. Past 70, Remains &lt;Cliff&gt; (Commander Skeletons, Lv 73) is the one on-level map. Since 17 December about half the Tauromacis (Lv 70) and Taurospears (Lv 75) take 30 seconds to come back.</p>
   <div class="card">
     <ul class="tight">
-      <li>NiaMeowDB's other picks past 70: Dilapidated Tomb and Another Sanctuary in Forgotten Hollow (Lv 56 to 59 mobs, below you but packed), and Sanctuary Entrance I and II (mostly Cold Eyes, with a few Tauromacis). Each class tab lists its own maps.</li>
+      <li>NiaMeowDB's other picks past 70 sit below your level: Dilapidated Tomb in Forgotten Hollow (Rotten Mushrooms Lv 56, Sporewoods Lv 59), and Sanctuary Entrance I and II (mostly Cold Eyes, with a few Tauromacis). Each class tab lists its own maps.</li>
       <li>Same AP rule: add your second stat only when new gear needs it, everything else into your main stat. Most level 60 and 70 weapons are not in the game yet.</li>
       <li>Levels 71 to 100 give 90 more SP. The Bandit, Assassin and I/L builds need only 19 more to finish their 2nd job skills. Nexon has not said whether the rest carries into 3rd job, and plans a 3rd job test server in early 2027.</li>
     </ul>
@@ -2586,7 +2586,7 @@ CLASSES_ADD["xbow"] = {
           (q.after.length ? ". After: " + esc(q.after.join(", ")) : "") + "</span></td>" +
         "<td class=\"num\">" + q.lv + "</td>" +
         "<td class=\"num\"><strong>" + fmt(q.exp) + "</strong></td>" +
-        "<td class=\"num\">" + (pct < 1 ? "<1" : pct) + "%</td>" +
+        "<td class=\"num\">" + (isNaN(pct) ? "max level" : (pct < 1 ? "<1" : pct) + "%") + "</td>" +
         "<td class=\"small\">" + esc(q.need.join("; ") || "Just talk") + (q.items.length ? "<br><span class=\"muted\">Gives " + esc(q.items.join(", ")) + "</span>" : "") + "</td></tr>";
     }).join("");
   }
@@ -2806,7 +2806,7 @@ CLASSES_ADD["xbow"] = {
 
   // ---------- checklist ----------
   var CHECK = [
-    "Happyville runs until 5 January. The Winter Box event follows, from 6 to 19 January.",
+    "Christmas in Happyville (Rooney in Ellinia, level 10+) runs until 5 January. Winter Box follows, 5 to 19 January (Pacific time): monsters level 10+ drop boxes.",
     "Spend your Aurora Stamps before 13 January 2027: Season 1 stamps expire then.",
     "Choose Classic or Modern (WASD) keys.",
     "Kerning City citizenship at level 12 on every character.",
@@ -2929,7 +2929,7 @@ CLASSES_ADD["xbow"] = {
       if (!h || !h.length) return null;
       var k = h[h.length - 1][1] >= 30 || h.length < 2 ? h.length - 1 : h.length - 2;
       ORE_DAY = (H.dates && H.dates[k]) || ORE_DAY;
-      return { name: name, typ: h[k][0], then: h[0][0], sold: h.slice(-7).reduce(function (s, d) { return s + d[1]; }, 0),
+      return { name: name, typ: h[k][0], then: h[0][0], sold: h.slice(-7).reduce(function (s, d) { return s + ((d && d[1]) || 0); }, 0),
         npc: npc[name] || 0, gem: ORE_GEMS[name] };
     }).filter(Boolean).sort(function (a, b) { return b.typ - a.typ; });
   }

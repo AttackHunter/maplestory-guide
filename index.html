@@ -835,7 +835,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
   </details>
   <h3>Gear for your character</h3>
   <div class="sell-controls">
-    <div class="seg" role="group" aria-label="Character" id="buy-class"></div>
+    <label class="small muted">Character <select id="buy-class"></select></label>
     <span class="small muted" id="buy-level"></span>
   </div>
   <div class="tbl-wrap sell-wrap">
@@ -906,12 +906,13 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
   <h2>Farming spots</h2>
   <p class="lead">Which maps drop the most value at your level, priced at today's market. Further down: where to farm one specific drop.</p>
 
-  <h3>Top 3 for each character</h3>
+  <h3>Top 3 for your characters</h3>
+  <p class="small muted">One card for each class whose level you have set on its own tab. Pick any class below for its full list.</p>
   <div class="grid g3" id="farm-summary"></div>
 
   <h3>Best maps for drops</h3>
   <div class="sell-controls">
-    <div class="seg" role="group" aria-label="Character" id="farm-class"></div>
+    <label class="small muted">Character <select id="farm-class"></select></label>
     <span class="small muted" id="farm-level"></span>
   </div>
   <div class="tbl-wrap sell-wrap">
@@ -3628,12 +3629,32 @@ CLASSES_ADD["xbow"] = {
   }
 
   // ---------- Buying smarter (price check + gear for your level, from prices.js and gamedata.js) ----------
+  // Weapon types (gamedata.js "wt"), shield or not, the weapon attack scrolls, and the ammo each class buys.
   var BUY_CLASSES = {
     bandit: { label: "Bandit", job: "Thief", weapons: ["Dagger"], shield: true, scroll: /^Dagger Attack Scroll/ },
-    assassin: { label: "Assassin", job: "Thief", weapons: ["Claw"], shield: false, scroll: /^Claw Attack Scroll/ },
-    il: { label: "I/L Wizard", job: "Mage", weapons: ["Wand", "Staff"], shield: true, scroll: /^(Wand|Staff) Magic Attack Scroll/ }
+    assassin: { label: "Assassin", job: "Thief", weapons: ["Claw"], shield: false, scroll: /^Claw Attack Scroll/,
+      ammo: function (i) { return i.sub === "Throwing Star"; }, ammoSlot: "Stars" },
+    il: { label: "I/L Wizard", job: "Mage", weapons: ["Wand", "Staff"], shield: true, scroll: /^(Wand|Staff) Magic Attack Scroll/ },
+    fighter: { label: "Fighter", job: "Warrior", weapons: ["1H Sword", "2H Sword", "1H Axe", "2H Axe"], shield: true,
+      scroll: /^(One-Handed|Two-handed) (Sword|Axe) Attack Scroll/ },
+    page: { label: "Page", job: "Warrior", weapons: ["1H Sword", "2H Sword", "1H Blunt Weapon", "2H Blunt Weapon"], shield: true,
+      scroll: /^(One-Handed|Two-handed) (Sword|Blunt Weapon) Attack Scroll/ },
+    spearman: { label: "Spearman", job: "Warrior", weapons: ["Spear", "Polearm"], shield: false, scroll: /^(Spear|Polearm) Attack Scroll/ },
+    fp: { label: "F/P Wizard", job: "Mage", weapons: ["Wand", "Staff"], shield: true, scroll: /^(Wand|Staff) Magic Attack Scroll/ },
+    cleric: { label: "Cleric", job: "Mage", weapons: ["Wand", "Staff"], shield: true, scroll: /^(Wand|Staff) Magic Attack Scroll/ },
+    hunter: { label: "Hunter", job: "Bowman", weapons: ["Bow"], shield: false, scroll: /^Bow Attack Scroll/,
+      ammo: function (i) { return i.sub === "Arrow" && /for Bows?$/.test(i.name); }, ammoSlot: "Arrows" },
+    xbow: { label: "Crossbowman", job: "Bowman", weapons: ["Crossbow"], shield: false, scroll: /^Crossbow Attack Scroll/,
+      ammo: function (i) { return i.sub === "Arrow" && /for Crossbows?$/.test(i.name); }, ammoSlot: "Arrows" }
   };
-  var SLOT_ORDER = ["Weapon", "Shield", "Hat", "Top", "Bottom", "Overall", "Shoes", "Glove", "Cape", "Earring", "Stars", "Scroll"];
+  // A character picker shared by the Market and Farming tabs.
+  function classSelect(el, pick, onPick) {
+    el.innerHTML = Object.keys(BUY_CLASSES).map(function (k) {
+      return "<option value=\"" + k + "\"" + (pick === k ? " selected" : "") + ">" + BUY_CLASSES[k].label + "</option>";
+    }).join("");
+    el.addEventListener("change", function () { onPick(el.value); });
+  }
+  var SLOT_ORDER = ["Weapon", "Shield", "Hat", "Top", "Bottom", "Overall", "Shoes", "Glove", "Cape", "Earring", "Stars", "Arrows", "Scroll"];
   function niceRound(n) { var s = n >= 10000 ? 500 : n >= 1000 ? 100 : 10; return Math.max(s, Math.round(n / s) * s); }
   function equipStats(e) {
     var p = [];
@@ -3733,8 +3754,6 @@ CLASSES_ADD["xbow"] = {
     // Gear for the chosen character, around the level set on its class tab
     var pick = store.get("buy.class", "bandit");
     if (!BUY_CLASSES[pick]) pick = "bandit";
-    var segEl = document.getElementById("buy-class");
-    segEl.innerHTML = Object.keys(BUY_CLASSES).map(function (k) { return "<button data-k=\"" + k + "\" aria-pressed=\"" + (pick === k) + "\">" + BUY_CLASSES[k].label + "</button>"; }).join("");
     function drawGear() {
       var C = BUY_CLASSES[pick];
       var L = Math.min(100, Math.max(1, parseInt(store.get("level." + pick, 10), 10) || 10));
@@ -3749,8 +3768,8 @@ CLASSES_ADD["xbow"] = {
           if (e.slot === "Weapon" && C.weapons.indexOf(e.wt) < 0) return;
           if (e.slot === "Shield" && !C.shield) return;
           rows.push({ i: i, slot: e.slot === "Weapon" ? e.wt : e.slot, order: e.slot, lv: e.lv, stats: equipStats(e) });
-        } else if (pick === "assassin" && i.sub === "Throwing Star") {
-          rows.push({ i: i, slot: "Stars", order: "Stars", lv: i.lv || 10, stats: "" });
+        } else if (C.ammo && C.ammo(i)) {
+          rows.push({ i: i, slot: C.ammoSlot, order: C.ammoSlot, lv: i.lv || 10, stats: "" });
         } else if (i.type === "Use" && C.scroll.test(i.name)) {
           rows.push({ i: i, slot: "Scroll", order: "Scroll", lv: 0, stats: "" });
         }
@@ -3767,13 +3786,7 @@ CLASSES_ADD["xbow"] = {
           "<td class=\"num\">" + r.i.reports + "</td></tr>";
       }).join("") : "<tr><td colspan=\"9\" class=\"muted\">No priced gear in this level range yet.</td></tr>";
     }
-    segEl.querySelectorAll("button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        pick = b.getAttribute("data-k"); store.set("buy.class", pick);
-        segEl.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        drawGear();
-      });
-    });
+    classSelect(document.getElementById("buy-class"), pick, function (k) { pick = k; store.set("buy.class", pick); drawGear(); });
     drawGear();
     // Level changes on a class tab should show here without a reload.
     document.querySelectorAll("nav.tabs button[data-tab=\"market\"]").forEach(function (b) { b.addEventListener("click", drawGear); });
@@ -3794,10 +3807,10 @@ CLASSES_ADD["xbow"] = {
     return "1 in " + fmt(Math.round(n / s) * s);
   }
   function farmMesos(v) { return v >= 10 ? fmt(Math.round(v)) : v.toFixed(1); }
-  // How a character's attacks meet a monster: physical classes hit weapon defense, the I/L hits magic
-  // defense and, once Cold Beam (31) and Thunder Bolt (41) arrive in the build, the monster's elements.
+  // How a character's attacks meet a monster: physical classes hit weapon defense, the three magicians hit magic
+  // defense. For the I/L, once Cold Beam (31) and Thunder Bolt (41) arrive in the build, the monster's elements count too.
   // "hard" marks monsters the character should not farm: defense of 300+ or, for the I/L from 41, resisting both elements.
-  var FARM_MAGIC = { il: true };
+  var FARM_MAGIC = { il: true, fp: true, cleric: true };
   function farmMatchup(m, cls, L) {
     var notes = [], hard = false;
     if (!FARM_MAGIC[cls]) {
@@ -3805,7 +3818,7 @@ CLASSES_ADD["xbow"] = {
       return { notes: notes, hard: hard };
     }
     if (m.mdef >= 300) { notes.push("very high magic defense (" + m.mdef + ")"); hard = true; }
-    if (L >= 31) {
+    if (cls === "il" && L >= 31) {
       var ice = m.el.Ice, bolt = L >= 41, light = bolt ? m.el.Lightning : null;
       var resIce = ice === "Strong" || ice === "Immune", resLight = light === "Strong" || light === "Immune";
       if (ice === "Weak") notes.push("weak to Ice");
@@ -3879,7 +3892,9 @@ CLASSES_ADD["xbow"] = {
 
     // Top 3 for every character at once, each at the level set on its own tab.
     function drawSummary() {
-      sumEl.innerHTML = Object.keys(BUY_CLASSES).map(function (cls) {
+      var mine = Object.keys(BUY_CLASSES).filter(function (k) { return store.get("level." + k, null) !== null; });
+      if (!mine.length) mine = [pick];
+      sumEl.innerHTML = mine.map(function (cls) {
         var L = levelOf(cls), top = mapsFor(cls, L).slice(0, 3);
         return "<div class=\"card\"><strong>" + BUY_CLASSES[cls].label + "</strong> <span class=\"small muted\">level " + L + "</span>" +
           "<ol class=\"tight\">" + (top.length ? top.map(function (e) {
@@ -3889,12 +3904,9 @@ CLASSES_ADD["xbow"] = {
           }).join("") : "<li class=\"muted\">No maps for this level.</li>") + "</ol></div>";
       }).join("");
     }
-    drawSummary();
-
     var pick = store.get("farm.class", store.get("buy.class", "bandit"));
     if (!BUY_CLASSES[pick]) pick = "bandit";
-    var segEl = document.getElementById("farm-class");
-    segEl.innerHTML = Object.keys(BUY_CLASSES).map(function (k) { return "<button data-k=\"" + k + "\" aria-pressed=\"" + (pick === k) + "\">" + BUY_CLASSES[k].label + "</button>"; }).join("");
+    drawSummary();
 
     function draw() {
       var C = BUY_CLASSES[pick], L = levelOf(pick), hi = L + 3, lo = Math.max(1, L - 15);
@@ -3922,13 +3934,7 @@ CLASSES_ADD["xbow"] = {
           "<td class=\"small\">" + (x.best ? esc(x.best.n) + " <span class=\"muted\">(" + x.best.c + ")</span>" : "") + "</td></tr>";
       }).join("") : "<tr><td colspan=\"7\" class=\"muted\">No monsters for this level.</td></tr>";
     }
-    segEl.querySelectorAll("button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        pick = b.getAttribute("data-k"); store.set("farm.class", pick);
-        segEl.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        draw();
-      });
-    });
+    classSelect(document.getElementById("farm-class"), pick, function (k) { pick = k; store.set("farm.class", pick); draw(); });
     draw();
     // Level changes on a class tab should show here without a reload.
     document.querySelectorAll("nav.tabs button[data-tab=\"farm\"]").forEach(function (b) { b.addEventListener("click", function () { drawSummary(); draw(); }); });
@@ -3940,8 +3946,9 @@ CLASSES_ADD["xbow"] = {
       "Drop chances are OSMLib reference rates from old MapleSEA, which Classic appears to use; Classic's real rates may differ. " +
       "Prices are " + (isMesoWatch(D) ? esc(D.sourceName || "MesoWatch real sales") : "NiaMeowDB") + ", read " + esc(whenTxt) + "; a drop with under 5 sales counts at its NPC price. " +
       "Mesos the monsters drop are not included. Each character's list leaves out maps where most of the value sits on monsters with 300+ defense against its attacks, " +
-      "or, for the I/L from level 41, monsters that resist both Ice and Lightning (greyed in the monster table). Element notes for the I/L start at 31 (Cold Beam) and 41 (Thunder Bolt), following its build. " +
-      "Spawn counts, defenses and elements from the OSMS Data Explorer datamine; bosses are left out because they respawn on timers.";
+      "or, for the I/L from level 41, monsters that resist both Ice and Lightning (greyed in the monster table). Warriors, bowmen and thieves are checked against weapon defense, the three magicians against magic defense. Element notes are for the I/L only, from 31 (Cold Beam) and 41 (Thunder Bolt). " +
+      "Spawn counts, defenses and elements from the OSMS Data Explorer datamine; bosses are left out because they respawn on timers. " +
+      "<strong>Forgotten Hollow maps are not ranked here:</strong> this table was built on 25 October, and NiaMeowDB no longer shows the reference drop chances it needs, so the Forgotten Hollow monsters (Glowshroom, Raffle, Aqumander, Echopus, Rafflesia, Duskmander, Myewood, Rotten Mushroom, Sporewood) have no drop values yet.";
   }
 
   // ---------- Make money: the playbook, every number from prices.js, sources.js and CRATES ----------
@@ -4051,7 +4058,7 @@ CLASSES_ADD["xbow"] = {
     var F = window.FARM_DATA, B = F && F.bosses, board = document.querySelector("#boss-board tbody");
     if (!B || !B.length) { board.innerHTML = "<tr><td colspan=\"5\" class=\"muted\">No boss data yet.</td></tr>"; return; }
     function hm(sec) { var h = Math.floor(sec / 3600), m = Math.round(sec % 3600 / 60); return (h ? h + " h" : "") + (m ? (h ? " " : "") + m + " min" : ""); }
-    // The datamine's map marks are internal names; the Forgotten Hollow boss map has no name yet.
+    // The datamine's map marks are internal names.
     var TOWN = { Rith: "Lith Harbor", KerningCity: "Kerning City", ForgottenHollow: "Forgotten Hollow", Dungeon: "Sleepywood dungeon" };
     var spawns = [], byKey = {};
     B.forEach(function (b) {
@@ -4069,14 +4076,15 @@ CLASSES_ADD["xbow"] = {
     }
     var lastCh = store.get("boss.ch", "");
     board.innerHTML = spawns.map(function (x) {
-      return "<tr data-key=\"" + x.key + "\"><td><strong>" + esc(x.b.n) + "</strong><div class=\"small muted\">Lv " + x.b.lv + ", " + fmt(x.b.hp) + " HP</div></td>" +
+      return "<tr data-key=\"" + x.key + "\"><td><strong>" + esc(x.b.n) + "</strong><div class=\"small muted\">Lv " + x.b.lv + ", " + fmt(x.b.hp) + " HP" +
+        (x.b.first ? " after a " + fmt(x.b.first) + " HP first form" : "") + "</div></td>" +
         "<td class=\"bb-where\"><strong>" + esc(x.s.n) + "</strong><small>" + esc(where(x.s)) + "</small></td>" +
         "<td class=\"num\"><strong>" + hm(x.s.timer) + "</strong>" + (x.s.win ? "<div class=\"small muted\">up to " + hm(x.s.win) + "</div>" : "") + "</td>" +
         "<td><div class=\"bb-status\"></div><a class=\"small\" href=\"https://gmscmegaphone.com/?q=" + encodeURIComponent(x.b.n.toLowerCase()) + "\" target=\"_blank\" rel=\"noopener\">Megaphone sightings</a></td>" +
         "<td><div class=\"bb-rec\"><input type=\"text\" inputmode=\"numeric\" placeholder=\"Ch\" aria-label=\"Channel for " + esc(x.b.n) + "\" value=\"" + esc(lastCh) + "\">" +
         "<button type=\"button\" class=\"btn\">Killed</button></div></td></tr>";
     }).join("");
-    document.getElementById("boss-source").textContent = "Respawn timers, maps, exits and stats from the OSMS Data Explorer datamine (each boss map's own spawn timer); the 60 to 120 minute window is what players report on NiaMeowDB's boss pages. Bosses with no spawn map in the release, like Crimson Balrog and Faust, are left out.";
+    document.getElementById("boss-source").textContent = "Respawn timers, maps, exits and stats from the OSMS Data Explorer datamine of the 17 December game data (each boss map's own spawn timer), checked against NiaMeowDB's boss list on 20 December. King Clang's two forms and the 60 to 120 minute window are from NiaMeowDB. Each channel has its own boss: Windia has 40 channels and Zenith 10. Bosses with no spawn map, like Crimson Balrog and Faust, are left out.";
 
     var agoEl = document.getElementById("boss-ago"), soundEl = document.getElementById("boss-sound"), list = document.getElementById("boss-timers");
     soundEl.checked = store.get("boss.sound", true);

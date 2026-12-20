@@ -28,6 +28,13 @@
   --bandit: #b91c1c;
   --assassin: #7c3aed;
   --il: #0369a1;
+  --fighter: #b45309;
+  --page: #4d7c0f;
+  --spearman: #0f766e;
+  --fp: #c2410c;
+  --cleric: #a16207;
+  --hunter: #047857;
+  --xbow: #1d4ed8;
   --ok: #15803d;
   --chart-line: #d9600b;
   --chart-vol: #cdc5b6;
@@ -50,6 +57,13 @@
     --bandit: #f87171;
     --assassin: #a78bfa;
     --il: #38bdf8;
+    --fighter: #fbbf24;
+    --page: #a3e635;
+    --spearman: #2dd4bf;
+    --fp: #fdba74;
+    --cleric: #facc15;
+    --hunter: #34d399;
+    --xbow: #60a5fa;
     --ok: #4ade80;
     --chart-line: #ea580c;
     --chart-vol: #4b463d;
@@ -70,6 +84,13 @@
   --bandit: #f87171;
   --assassin: #a78bfa;
   --il: #38bdf8;
+  --fighter: #fbbf24;
+  --page: #a3e635;
+  --spearman: #2dd4bf;
+  --fp: #fdba74;
+  --cleric: #facc15;
+  --hunter: #34d399;
+  --xbow: #60a5fa;
   --ok: #4ade80;
   --chart-line: #ea580c;
   --chart-vol: #4b463d;
@@ -118,6 +139,13 @@ section.tab.active { display: block; }
 [data-c="bandit"] { --c: var(--bandit); }
 [data-c="assassin"] { --c: var(--assassin); }
 [data-c="il"] { --c: var(--il); }
+[data-c="fighter"] { --c: var(--fighter); }
+[data-c="page"] { --c: var(--page); }
+[data-c="spearman"] { --c: var(--spearman); }
+[data-c="fp"] { --c: var(--fp); }
+[data-c="cleric"] { --c: var(--cleric); }
+[data-c="hunter"] { --c: var(--hunter); }
+[data-c="xbow"] { --c: var(--xbow); }
 
 h2 { font-size: 22px; margin: 36px 0 6px; letter-spacing: -.01em; }
 h2:first-child { margin-top: 0; }
@@ -422,6 +450,13 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
     <button role="tab" data-tab="bandit" style="--tc: var(--bandit)"><span class="dot"></span>Bandit</button>
     <button role="tab" data-tab="assassin" style="--tc: var(--assassin)"><span class="dot"></span>Assassin</button>
     <button role="tab" data-tab="il" style="--tc: var(--il)"><span class="dot"></span>I/L Wizard</button>
+    <button role="tab" data-tab="fighter" style="--tc: var(--fighter)"><span class="dot"></span>Fighter</button>
+    <button role="tab" data-tab="page" style="--tc: var(--page)"><span class="dot"></span>Page</button>
+    <button role="tab" data-tab="spearman" style="--tc: var(--spearman)"><span class="dot"></span>Spearman</button>
+    <button role="tab" data-tab="fp" style="--tc: var(--fp)"><span class="dot"></span>F/P Wizard</button>
+    <button role="tab" data-tab="cleric" style="--tc: var(--cleric)"><span class="dot"></span>Cleric</button>
+    <button role="tab" data-tab="hunter" style="--tc: var(--hunter)"><span class="dot"></span>Hunter</button>
+    <button role="tab" data-tab="xbow" style="--tc: var(--xbow)"><span class="dot"></span>Crossbowman</button>
     <button role="tab" data-tab="kpq" style="--tc: var(--maple)"><span class="dot"></span>Kerning PQ</button>
     <button role="tab" data-tab="cash" style="--tc: var(--maple)"><span class="dot"></span>Cash Shop</button>
     <button role="tab" data-tab="market" style="--tc: var(--maple)"><span class="dot"></span>Market</button>
@@ -437,31 +472,27 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
 
 <!-- OVERVIEW -->
 <section class="tab" id="tab-overview">
-  <div class="grid g2">
-    <div class="card launch">
-      <span class="label">Founder's Access</span>
-      <span class="when" id="fa-when">Tue 6 Oct, 18:00 UTC</span>
-      <span class="count" id="fa-count"></span>
-    </div>
-    <div class="card launch">
-      <span class="label">Grand Launch (free)</span>
-      <span class="when" id="gl-when">Wed 21 Oct, 18:00 UTC</span>
-      <span class="count" id="gl-count"></span>
-    </div>
+  <div class="card">
+    <strong>Latest updates</strong>
+    <ul class="tight">
+      <li><strong>9 December (v3.0):</strong> guilds, King Clang (level 50 field boss), a new party quest in Forgotten Hollow, Happyville until 5 January, Winter Box from 6 to 19 January. Spearman Final Attack reworked.</li>
+      <li><strong>24 November (v2.1):</strong> Rush pulls mobs; 11 skills now knock back together.</li>
+      <li><strong>18 November (v2.0):</strong> Forgotten Hollow (level 39+), Rotten Mushmom (level 60 world boss), the Zenith world, crafting up to level 9, 15 new weapons, Moon Bunny PQ, party loot change.</li>
+    </ul>
   </div>
 
   <h2>What you are actually playing</h2>
-  <p class="lead">The cap is <strong>level 100</strong> and <strong>3rd job is not in at launch</strong>, so Hermit, Chief Bandit and I/L Mage do not exist yet. Everything here is 1st job, 2nd job, and 70 to 100 as a 2nd-jobber.</p>
+  <p class="lead">The cap is <strong>level 100</strong> and <strong>3rd job is not in the game yet</strong> (Nexon plans a 3rd job test server in early 2027), so no class has its 3rd job. Everything here is 1st job, 2nd job, and 70 to 100 as a 2nd-jobber.</p>
   <div class="grid g2">
     <div class="card">
       <dl class="facts">
         <dt>Level cap</dt><dd>100</dd>
-        <dt>Jobs</dt><dd>1st at 10, 2nd at 30. 3rd job is being reworked and comes later</dd>
-        <dt>World</dt><dd>Maple Island and Victoria Island only. No Orbis, no El Nath</dd>
-        <dt>Slots</dt><dd><strong>3 per account.</strong> These three builds fill them, so there is no slot for a storage mule</dd>
-        <dt>Bosses</dt><dd>Mano, Mushmom, Shade, Zombie Mushmom, Jr. Balrog</dd>
-        <dt>Party quest</dt><dd>Kerning City PQ, level 21 and up (<a href="#kpq">guide</a>)</dd>
-        <dt>New</dt><dd>Crafting (6 professions, level 10+), Citizenship in Henesys or Kerning (level 12+), optional WASD keys</dd>
+        <dt>Jobs</dt><dd>1st at 10, 2nd at 30. 3rd job comes later: a test server is planned for early 2027</dd>
+        <dt>World</dt><dd>Maple Island, Victoria Island and Forgotten Hollow (level 39+, since 18 November). No Orbis, no El Nath</dd>
+        <dt>Slots</dt><dd><strong>3 per account</strong> in the launch notes. Check your character select screen</dd>
+        <dt>Bosses</dt><dd>Mano, Mushmom, Shade, Zombie Mushmom, Jr. Balrog, King Clang (level 50, since 9 December) and Rotten Mushmom (level 60 world boss in Someone Else's Grave, since 18 November)</dd>
+        <dt>Party quests</dt><dd>Kerning City PQ, level 21 and up (<a href="#kpq">guide</a>), Moon Bunny PQ (since 18 November) and a Forgotten Hollow PQ (since 9 December)</dd>
+        <dt>New</dt><dd>Crafting (6 professions, level 10+, up to level 9), Citizenship in Henesys or Kerning (level 12+), guilds, the Zenith world, optional WASD keys</dd>
       </dl>
     </div>
     <div class="card">
@@ -471,8 +502,8 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
         <li><strong>Haste is weaker:</strong> +30 speed, +10 jump.</li>
         <li><strong>Crit Rate and Crit Damage</strong> are real stats on gear and skills.</li>
         <li><strong>Scrolls:</strong> Lesser (100%), Intermediate (60%), Greater (10%), Chaos.</li>
-        <li><strong>Shields have a Guard %.</strong> All three builds should wear one.</li>
-        <li><strong>Forgotten Hollow is not open yet.</strong> Skip any guide map named Primeval Forest, Forgotten Entrance or Perilous Descent.</li>
+        <li><strong>Shields have a Guard %.</strong> Wear one whenever your weapon is one-handed.</li>
+        <li><strong>Forgotten Hollow is open</strong> since 18 November (level 39+), so guide maps named Primeval Forest, Forgotten Entrance or Perilous Descent now work.</li>
         <li>No stat requirement for 1st job. Death costs EXP. An SP Reset Scroll costs 7,000 NX (about $7) in the Cash Shop.</li>
       </ul>
     </div>
@@ -482,7 +513,8 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
   <div class="card rec">
     <strong>Start with the Bandit.</strong> Best single-target damage, no ammo to buy, and its mesos pay for the Assassin's stars and the mage's MP potions. Play the I/L second if you want the fastest leveling: Thunder Bolt hits 6 mobs from level 41.
   </div>
-  <h3>Level 70 comparison</h3>
+  <h3>Level 70 comparison: Bandit, Assassin, I/L</h3>
+  <p class="small muted">The other seven classes show NiaMeowDB's level 70 damage ranking (9 December patch) at the top of their own tab.</p>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th></th><th>Bandit</th><th>Assassin</th><th>I/L Wizard</th></tr></thead>
@@ -503,6 +535,13 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
 <section class="tab" id="tab-bandit" data-c="bandit"></section>
 <section class="tab" id="tab-assassin" data-c="assassin"></section>
 <section class="tab" id="tab-il" data-c="il"></section>
+<section class="tab" id="tab-fighter" data-c="fighter"></section>
+<section class="tab" id="tab-page" data-c="page"></section>
+<section class="tab" id="tab-spearman" data-c="spearman"></section>
+<section class="tab" id="tab-fp" data-c="fp"></section>
+<section class="tab" id="tab-cleric" data-c="cleric"></section>
+<section class="tab" id="tab-hunter" data-c="hunter"></section>
+<section class="tab" id="tab-xbow" data-c="xbow"></section>
 
 <!-- KERNING PQ -->
 <section class="tab" id="tab-kpq">
@@ -928,6 +967,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
 
   <h3>Skip these</h3>
   <div class="card"><ul class="tight" id="money-avoid"></ul></div>
+
   <p class="small muted" id="money-source"></p>
 </section>
 
@@ -1018,7 +1058,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
 </main>
 
 <footer class="wrap">
-  Builds come from the second closed test, with skill values checked against the release game files on 6 October 2026. Check a skill's tooltip before you commit SP.
+  Bandit, Assassin and I/L builds come from the second closed test, with skill values checked against the release game files on 6 October 2026. The other seven classes come from NiaMeowDB's class guides, updated for the 9 December patch. Check a skill's tooltip before you commit SP.
 </footer>
 
 <script src="prices.js"></script>
@@ -1115,7 +1155,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
     { lv: 30, name: "Adamantium Guards", atk: "23", req: "30 DEX, 65 LUK. Weaponcrafting 6 (no shop sells a level 30 claw)" },
     { lv: 35, name: "Dark Guardian", atk: "26", req: "Weaponcrafting 7" },
     { lv: 40, name: "Steel Avarice", atk: "28", req: "40 DEX, 85 LUK. Weaponcrafting 8" },
-    { lv: 50, name: "Dark Slain (or Steel, Blood, Sapphire Slain)", atk: "34", req: "50 DEX, 105 LUK. Free Market or drops: the Weaponcrafting 10 recipe is above this version's crafting cap of 8" },
+    { lv: 50, name: "Dark Slain (or Steel, Blood, Sapphire Slain)", atk: "34", req: "50 DEX, 105 LUK. Free Market or drops: the Weaponcrafting 10 recipe is above the crafting cap of 9" },
     { lv: 60, name: "Dark Gigantic", atk: "41", req: "Free Market, drops" },
     { lv: 70, name: "Black Scarab", atk: "47", req: "70 DEX. Free Market, drops" }
   ];
@@ -1310,7 +1350,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
         return "<h3>Throwing stars</h3><p class=\"lead\">Recharging is cheap. The real cost is stars lost: about 2,700 an hour with max Claw Mastery, against 3,600 without. Only Subi (any grocer) and Wolbi (Max in the Kerning Civic Center, from the Helpful Stranger citizenship grade) are sold in shops; Mokbi and up come from the Free Market. There, <strong>Tobi is the value pick</strong> for its 1,000 stack; move to Steely or Ilbi once the mesos are there.</p>" +
           "<div class=\"tbl-wrap\"><table><thead><tr><th>Star</th><th class=\"num\">Attack</th><th class=\"num\">Stack</th><th class=\"num\">Recharge per star</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
           "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
-          "<li>Weaponcrafting makes three of your claws: Adamantium Guards (Lv 6), Dark Guardian (Lv 7) and Steel Avarice (Lv 8), so train that profession on this character. The Slains need Weaponcrafting 10, above this version's cap of 8.</li>" +
+          "<li>Weaponcrafting makes three of your claws: Adamantium Guards (Lv 6), Dark Guardian (Lv 7) and Steel Avarice (Lv 8), so train that profession on this character. The Slains need Weaponcrafting 10, above the cap of 9.</li>" +
           "<li>Every miss wastes 2 stars and 16 MP. Check your hit rate before you settle on a map.</li>" +
           "<li>Scroll gloves for Attack, not Crit Rate: five Lesser Attack scrolls give about 6.5% more damage.</li>" +
           "<li>A female thief gets the Dark Avenger overall at 35 (+6 LUK, 10 slots). It beats the Sauna Robe (+1 all stats, 10 slots).</li>" +
@@ -1396,8 +1436,8 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
         { lv: 30, name: "Mithril Wand", atk: "55", req: "60 INT, 20 LUK. Arcforge 6" },
         { lv: 35, name: "Wizard Wand", atk: "62", req: "70 INT, 25 LUK. Arcforge 7" },
         { lv: 40, name: "Fairy Wand", atk: "69", req: "80 INT, 30 LUK. Arcforge 8" },
-        { lv: 45, name: "Arc Staff", atk: "73", req: "90 INT, 40 LUK. Free Market or drops (its Arcforge 9 recipe is above the cap of 8)" },
-        { lv: 50, name: "Cromi", atk: "83", req: "100 INT, 40 LUK. Free Market or drops (its Arcforge 10 recipe is above the cap of 8)" },
+        { lv: 45, name: "Arc Staff", atk: "73", req: "90 INT, 40 LUK. Arcforge 9 (the crafting cap rose to 9 on 18 November), Free Market or drops" },
+        { lv: 50, name: "Cromi", atk: "83", req: "100 INT, 40 LUK. Free Market or drops (its Arcforge 10 recipe is above the cap of 9)" },
         { lv: 55, name: "Thorns", atk: "87", req: "110 INT, 50 LUK" },
         { lv: 60, name: "Evil Tale", atk: "97", req: "120 INT, 55 LUK" },
         { lv: 65, name: "Evil Wings", atk: "101", req: "130 INT, 60 LUK" },
@@ -1426,6 +1466,949 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
       }
     }
   };
+
+  // ---------- other classes (NiaMeowDB guides, Dec 2026) ----------
+  var CLASSES_ADD = CLASSES;
+CLASSES_ADD["fighter"] = {
+  name: "Fighter",
+  job: "Warrior",
+  tagline: "Power Strike, Rage and a two-handed axe. Best Damage/MP of any class at 70.",
+  lead: "<strong>STR first, DEX only to reach the next weapon.</strong> First job is the Meso Saver build: max Power Strike, then Improved HP Recovery, and skip Slash Blast. Second job follows Grummash's two-handed axe: Rush 1, then Axe Mastery, Rage, Final Attack and Rush, with Booster last. Take <strong>Henesys citizenship</strong> at 12 for Raymond's Supreme Sniper Potion.",
+  advance10: "Dances with Balrog in Perion. There is no stat requirement.",
+  advanceAt30: "Talk to Dances with Balrog in Perion, take his letter to the Warrior Job Instructor in West Rocky Mountain IV, collect 30 Dark Marbles in the test, and bring The Proof of a Hero back to choose Fighter",
+  firstLead: "Meso Saver is the guide's default: max Power Strike (12 MP, no HP), then Improved HP Recovery so potions heal 50% more. Slash Blast is skipped, so you fight one mob at a time.",
+  firstSkillsTable: true,
+  firstSkills: [
+    ["Power Strike", 20, "260% damage on one mob for 12 MP", 20],
+    ["Slash Blast", 20, "Hits up to 6 mobs from level 1, 130% damage at max for 14 MP and 16 HP", 0],
+    ["Improved HP Recovery", 15, "Regenerates HP every 10 s, item HP recovery +50% at max (+24% at 3)", 15],
+    ["Max HP Increase", 15, "+25% of base Max HP at max (+12% at 3). Level 3 unlocks Iron Body", 3],
+    ["Precise Strikes", 15, "+20 Accuracy and +5% Critical Rate at max", 15],
+    ["Iron Body", 20, "Weapon Def. buff: +20% at level 1, +27% for 405 s at level 8", 8]
+  ],
+  first: {
+    steps: [
+      [10, 10, "Power Strike 1"],
+      [11, 13, "Power Strike +3 a level (10 at 13)"],
+      [14, 14, "Improved HP Recovery 3"],
+      [15, 17, "Power Strike +3 a level (19 at 17)"],
+      [18, 18, "Power Strike +1 (maxed at 20), Improved HP Recovery +2 (5)"],
+      [19, 21, "Improved HP Recovery +3 a level (14 at 21)"],
+      [22, 22, "Improved HP Recovery +1 (maxed at 15), Max HP Increase 2"],
+      [23, 23, "Max HP Increase +1 (3, unlocks Iron Body), Precise Strikes 2"],
+      [24, 27, "Precise Strikes +3 a level (14 at 27)"],
+      [28, 28, "Precise Strikes +1 (maxed at 15), Iron Body 2"],
+      [29, 30, "Iron Body +3 a level (8 at 30)"]
+    ],
+    gantt: [
+      ["Power Strike", [[10, 13], [15, 18]]],
+      ["Improved HP Rec.", [[14, 14], [18, 22]]],
+      ["Max HP Increase", [[22, 23]]],
+      ["Precise Strikes", [[23, 28]]],
+      ["Iron Body", [[28, 30]]]
+    ]
+  },
+  second: [
+    [30, 30, "Rush 1"],
+    [31, 31, "Rage 1, Axe Mastery 2"],
+    [32, 32, "Axe Mastery +3 (5, unlocks Axe Booster)"],
+    [33, 33, "Axe Booster 1, Final Attack: Axe 1, Axe Mastery +1 (6)"],
+    [34, 37, "Axe Mastery +3 a level (18 at 37)"],
+    [38, 38, "Axe Mastery +2 (maxed at 20), Final Attack: Axe +1 (2)"],
+    [39, 47, "Rage +3 a level (28 at 47)"],
+    [48, 48, "Rage +2 (maxed at 30), Rush +1 (2)"],
+    [49, 50, "Rush +3 a level (8 at 50)"],
+    [51, 51, "Rush +2 (10), Final Attack: Axe +1 (3)"],
+    [52, 60, "Final Attack: Axe +3 a level (maxed at 30 at 60)"],
+    [61, 63, "Rush +3 a level (19 at 63)"],
+    [64, 64, "Rush +1 (maxed at 20), Axe Booster +2 (3)"],
+    [65, 69, "Axe Booster +3 a level (18 at 69)"],
+    [70, 70, "Axe Booster +2 (maxed at 20), Sword Mastery 1 to park the last SP"],
+    [71, 77, "Every axe skill is maxed. Spare SP only helps the sword skills"],
+    [78, 100, NO_USE_SP]
+  ],
+  gantt: [
+    ["Rush", [[30, 30], [48, 51], [61, 64]]],
+    ["Rage", [[31, 31], [39, 48]]],
+    ["Axe Mastery", [[31, 38]]],
+    ["Axe Booster", [[33, 33], [64, 70]]],
+    ["Final Attack: Axe", [[33, 33], [38, 38], [51, 60]]],
+    ["Sword Mastery", [[70, 70]]]
+  ],
+  markers: [],
+  secondSkills: [
+    ["Axe Mastery", 20, "Mastery 10, 40% chance to bleed for 100% total damage over 3 ticks", 20],
+    ["Final Attack: Axe", 30, "Toggle, 25% chance of a 200% follow-up on up to 3 mobs, 20 HP and 18 MP per proc", 30],
+    ["Axe Booster", 20, "+2 Attack Speed stages for 300 s", 20],
+    ["Rage", 30, "Party +40 Attack Power and -40 WDEF for 300 s, 25 MP", 30],
+    ["Rush", 20, "Dash 160, pushes up to 6 mobs, 80% damage, 15 MP, no knockback during it", 20],
+    ["Sword Mastery", 20, "Mastery 10 and +20 Accuracy (sword path)", 1],
+    ["Final Attack: Sword", 30, "Same as the axe version, for swords", 0],
+    ["Sword Booster", 20, "+2 Attack Speed stages for 300 s, for swords", 0]
+  ],
+  ap: function (L) {
+    if (L <= 1) return { text: "Starting stats", base: "STR 12 / DEX 5" };
+    if (L <= 10) return { text: "All 5 AP into STR", base: "STR " + (12 + 5 * (L - 1)) + " / DEX 5" };
+    if (L <= 14) return { text: "All 5 AP into STR", base: "STR " + (57 + 5 * (L - 10)) + " / DEX 5" };
+    if (L === 15) return { text: "STR +2, DEX +3 for Battle Axe", base: "STR 79 / DEX 8" };
+    if (L <= 18) return { text: "All 5 AP into STR", base: "STR " + (79 + 5 * (L - 15)) + " / DEX 8" };
+    if (L <= 20) return { text: "All 5 AP into DEX for the level 20 to 25 axes", base: "STR 94 / DEX " + (8 + 5 * (L - 18)) };
+    if (L <= 28) return { text: "All 5 AP into STR", base: "STR " + (94 + 5 * (L - 20)) + " / DEX 18" };
+    if (L === 29) return { text: "STR +1, DEX +4 for Blue Axe", base: "STR 135 / DEX 22" };
+    if (L === 30) return { text: "All 5 AP into DEX for Blue Axe (30 total DEX with Jousting Helmet)", base: "STR 135 / DEX 27" };
+    if (L <= 38) return { text: "All 5 AP into STR", base: "STR " + (135 + 5 * (L - 30)) + " / DEX 27" };
+    if (L === 39) return { text: "STR +1, DEX +4 for Sabretooth", base: "STR 176 / DEX 31" };
+    if (L === 40) return { text: "All 5 AP into DEX for Sabretooth (40 total DEX with gear)", base: "STR 176 / DEX 36" };
+    if (L <= 48) return { text: "All 5 AP into STR", base: "STR " + (176 + 5 * (L - 40)) + " / DEX 36" };
+    if (L === 49) return { text: "STR +3, DEX +2 for The Rising", base: "STR 219 / DEX 38" };
+    if (L === 50) return { text: "All 5 AP into DEX for The Rising (50 total DEX with gear)", base: "STR 219 / DEX 43" };
+    if (L <= 69) return { text: "All 5 AP into STR", base: "STR " + (219 + 5 * (L - 50)) + " / DEX 43" };
+    if (L === 70) return { text: "STR +2, DEX +3", base: "STR 316 / DEX 46" };
+    return { text: "All 5 AP into STR", base: "STR " + (316 + 5 * (L - 70)) + " / DEX 46" };
+  },
+  weaponsTitle: "Axes, two-handed from 30",
+  weapons: [
+    { lv: 1, name: "Wooden Club", atk: "", req: "Best for levels 1 to 4 on Maple Island" },
+    { lv: 5, name: "Razor", atk: "", req: "Switch at level 5" },
+    { lv: 10, name: "Metal Axe", atk: "30", req: "25 STR. River in Perion" },
+    { lv: 15, name: "Battle Axe", atk: "32", req: "30 STR, 10 total DEX. River in Perion" },
+    { lv: 20, name: "Iron Axe", atk: "35", req: "45 STR, 20 total DEX. River in Perion" },
+    { lv: 25, name: "Mithril Axe", atk: "45", req: "50 STR, 20 total DEX. River in Perion. Two-Handed Axe has the same 45 W.ATK but needs 25 total DEX" },
+    { lv: 30, name: "Blue Axe", atk: "50", req: "65 STR, 30 total DEX: 27 base plus 3 from Jousting Helmet" },
+    { lv: 40, name: "Sabretooth", atk: "60", req: "40 total DEX: 36 base plus 4 from Steel Nordic Helm. Weaponcrafting 8" },
+    { lv: 45, name: "Bardiche", atk: "65", req: "45 total DEX, 5 more than the AP plan has at 45" },
+    { lv: 50, name: "The Rising", atk: "73", req: "50 total DEX: 43 base plus 7 from gear. Keep it until 70" },
+    { lv: 70, name: "The Rising", atk: "73", req: "Still the best two-handed axe in game. The Shining (60) and Chrono (70) are not in the game yet" }
+  ],
+  train: [
+    [1, 9, "Maple Island, then Victoria Island", "Maple Island quests. Advance at 10 with Dances with Balrog in Perion"],
+    [10, 19, "The Rain-Forest East of Henesys, An Empty House, Mushroom Garden", "Power Strike"],
+    [20, 29, "Tree Dungeon, Forest Up North IV; Dungeon, Southern Forest III; Line 1 Area 1", "Power Strike. KPQ with a party from 21"],
+    [30, 39, "Line 1 Area 1, Ant Tunnel II, Ant Tunnel III, Forgotten Entrance III (from 36)", "Rush to group, Power Strike"],
+    [40, 49, "Ant Tunnel Park, Deep Ant Tunnel II, The Burnt Land I, Forgotten Entrance II, Forbidden Entrance (from 46)", "Rush to group, Power Strike"],
+    [50, 59, "Monkey Forest II, The Forest of Evil II, The Burnt Land III, Precipice of Darkness, The End of Fleeting Light", "Rage and Booster up, Power Strike"],
+    [60, 100, "The Forest of Evil II, Remains Tomb III, Line 2 Area 3, The Burnt Land III, Another Sanctuary", "The guide lists maps up to 70 only"]
+  ],
+  tierNote: "Level 70, unfunded (NiaMeowDB, v3.0): single target about 209,900 damage per minute (3,498 a second). Multi-target about 671,800 per minute on 6 mobs, 1st of 9. Best damage per MP of all classes.",
+  extras: function () {
+    return "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
+      "<li>Pick sword or axe before spending Mastery SP. One-handed and two-handed share the same skills, sword and axe do not. Going sword: same order with the sword skills.</li>" +
+      "<li>Never move to a map where Power Strike misses. A miss costs the same MP and deals nothing.</li>" +
+      "<li>Final Attack: keep it on while Slash Blast or your hits leave 2 or 3 mobs alive. Turn it off for single mobs and bosses. Each proc costs 20 HP and 18 MP.</li>" +
+      "<li>Rage only helps physical attacks. Max Rage's +40 Attack Power is worth about 80 DEX, on min and max damage alike.</li>" +
+      "<li>Refresh Rage and Booster together, both last 300 s at max. Booster lasts only 100 s until you raise it at 64.</li>" +
+      "<li>Scroll gloves for Attack, not Crit Rate.</li>" +
+      "<li>Red Potion, Fried Chicken and Meat give 2 HP per meso. Orange and Lemon give 1 MP per meso. Skip White and Blue Potions.</li>" +
+      "<li>Keep casting Beginner Recovery until second job: each cast saves about 21 mesos.</li>" +
+      "<li>Max HP Increase is now a flat percent of base HP, so taking it late loses nothing.</li>" +
+      "</ul></div>";
+  }
+};
+CLASSES_ADD["page"] = {
+  name: "Page",
+  tagline: "Two-handed blunt Power Strike with Threaten. Top-tier damage per MP, and a shield option on one-handed weapons.",
+  job: "Warrior",
+  advance10: "Dances with Balrog in Perion. There is no stat requirement.",
+  lead: "<strong>STR first, with DEX added only when the next weapon needs it.</strong> First job follows the Meso Saver build: max Power Strike, then Improved HP Recovery so potions heal 50% more, and skip Slash Blast. At 30 pick Page and go <strong>two-handed blunt</strong>: Blunt Weapon Mastery first, then Rush 10, Final Attack, Rush 20 and Booster, with Threaten last. Take <strong>Henesys citizenship</strong> at 12 for the Supreme Sniper Potion and the STR overall and glove attack scrolls.",
+  firstLead: "Meso Saver, the guide's default: max Power Strike first, then Improved HP Recovery. Slash Blast is skipped, and Precise Strikes and Iron Body come last.",
+  firstSkills: [
+    ["Improved HP Recovery", 15, "Regenerates HP every 10 s. Item HP recovery +24% at 3, +50% at 15", 15],
+    ["Max HP Increase", 15, "+12% Max HP at 3, +25% at 15. Level 3 unlocks Iron Body", 3],
+    ["Precise Strikes", 15, "+20 Accuracy and +5% Critical Rate at 15", 15],
+    ["Iron Body", 20, "Weapon Def. +20% at 1, +27% for 405 s at 8 (15 MP)", 8],
+    ["Power Strike", 20, "260% damage on one mob for 12 MP", 20],
+    ["Slash Blast", 20, "Hits up to 6 mobs for 130%, costs 14 MP and 16 HP at max", 0]
+  ],
+  advanceAt30: "Return to Dances with Balrog in Perion, complete the instructor's test, bring back The Proof of a Hero and choose Page",
+  firstSkillsTable: true,
+  first: {
+    steps: [
+      [10, 10, "Power Strike 1"],
+      [11, 13, "Power Strike +3 a level (10 at 13)"],
+      [14, 14, "Improved HP Recovery 3 (potions +24%)"],
+      [15, 17, "Power Strike +3 a level (19 at 17)"],
+      [18, 18, "Power Strike +1 (maxed at 20), Improved HP Recovery +2 (5)"],
+      [19, 21, "Improved HP Recovery +3 a level (14 at 21)"],
+      [22, 22, "Improved HP Recovery +1 (maxed at 15), Max HP Increase 2"],
+      [23, 23, "Max HP Increase +1 (3, unlocks Iron Body), Precise Strikes 2"],
+      [24, 27, "Precise Strikes +3 a level (14 at 27)"],
+      [28, 28, "Precise Strikes +1 (maxed at 15), Iron Body 2"],
+      [29, 30, "Iron Body +3 a level (8 at 30)"]
+    ],
+    gantt: [
+      ["Power Strike", [[10, 18]]],
+      ["Improved HP Rec.", [[14, 14], [18, 22]]],
+      ["Max HP Increase", [[22, 23]]],
+      ["Precise Strikes", [[23, 28]]],
+      ["Iron Body", [[28, 30]]]
+    ]
+  },
+  second: [
+    [30, 30, "Rush 1"],
+    [31, 31, "Blunt Weapon Mastery 3 (unlocks Final Attack)"],
+    [32, 32, "Blunt Weapon Mastery +2 (5), Blunt Weapon Booster 1 (full two-stage speed)"],
+    [33, 33, "Blunt Weapon Mastery +1 (6), Threaten 1, Final Attack: Blunt Weapon 1"],
+    [34, 37, "Blunt Weapon Mastery +3 a level (18 at 37)"],
+    [38, 38, "Blunt Weapon Mastery +2 (maxed at 20), Rush +1 (2)"],
+    [39, 40, "Rush +3 a level (8 at 40)"],
+    [41, 41, "Rush +2 (10), Final Attack +1 (2)"],
+    [42, 50, "Final Attack +3 a level (29 at 50)"],
+    [51, 51, "Final Attack +1 (maxed at 30), Rush +2 (12)"],
+    [52, 53, "Rush +3 a level (18 at 53)"],
+    [54, 54, "Rush +2 (maxed at 20), Blunt Weapon Booster +1 (2)"],
+    [55, 60, "Blunt Weapon Booster +3 a level (maxed at 20 at 60)"],
+    [61, 69, "Threaten +3 a level (28 at 69)"],
+    [70, 70, "Threaten +2 (maxed at 30), Sword Mastery 1 (spare point)"],
+    [71, 77, "Not in the guide: spare SP into Sword Mastery (20 at 77, +20 Accuracy at max)"],
+    [78, 100, NO_USE_SP]
+  ],
+  gantt: [
+    ["Rush", [[30, 30], [38, 41], [51, 54]]],
+    ["Blunt Mastery", [[31, 38]]],
+    ["Blunt Booster", [[32, 32], [54, 60]]],
+    ["Final Attack", [[33, 33], [41, 51]]],
+    ["Threaten", [[33, 33], [61, 70]]],
+    ["Sword Mastery", [[70, 77]]]
+  ],
+  markers: [],
+  secondSkills: [
+    ["Sword Mastery", 20, "Mastery 10 and +20 Accuracy with swords", 1],
+    ["Blunt Weapon Mastery", 20, "Mastery 10 and +20% Critical Damage with blunt weapons", 20],
+    ["Final Attack: Sword", 30, "Sword version of Final Attack. Needs Sword Mastery 3", 0],
+    ["Final Attack: Blunt Weapon", 30, "60 s toggle: 25% chance of a 370% hit on one mob, 16 MP per proc", 30],
+    ["Sword Booster", 20, "Sword version of Booster. Needs Sword Mastery 5", 0],
+    ["Blunt Weapon Booster", 20, "Two Attack Speed stages from level 1. 300 s for 10 HP and 10 MP at max", 20],
+    ["Threaten", 30, "Up to 6 mobs: -35 Speed and -10 WDEF for 30 s, 25 MP", 30],
+    ["Rush", 20, "Pushes up to 6 mobs 160 distance for 80% damage, 15 MP", 20]
+  ],
+  ap: function (L) {
+    if (L <= 1) return { text: "Starting stats", base: "STR 12 / DEX 5" };
+    if (L <= 10) return { text: "All 5 AP into STR", base: "STR " + (12 + 5 * (L - 1)) + " / DEX 5" };
+    if (L <= 14) return { text: "All 5 AP into STR", base: "STR " + (57 + 5 * (L - 10)) + " / DEX 5" };
+    if (L === 15) return { text: "This level: +2 STR, +3 DEX for the level 15 weapon", base: "STR 79 / DEX 8" };
+    if (L <= 18) return { text: "All 5 AP into STR", base: "STR " + (79 + 5 * (L - 15)) + " / DEX 8" };
+    if (L <= 20) return { text: "This level: all 5 AP into DEX for the level 20 to 25 weapons", base: "STR 94 / DEX " + (8 + 5 * (L - 18)) };
+    if (L <= 28) return { text: "All 5 AP into STR", base: "STR " + (94 + 5 * (L - 20)) + " / DEX 18" };
+    if (L === 29) return { text: "This level: +1 STR, +4 DEX", base: "STR 135 / DEX 22" };
+    if (L === 30) return { text: "This level: all 5 AP into DEX for the level 30 weapon", base: "STR 135 / DEX 27" };
+    if (L <= 34) return { text: "All 5 AP into STR", base: "STR " + (135 + 5 * (L - 30)) + " / DEX 27" };
+    if (L === 35) return { text: "This level: all 5 AP into DEX for Sledgehammer", base: "STR 155 / DEX 32" };
+    if (L <= 39) return { text: "All 5 AP into STR", base: "STR " + (155 + 5 * (L - 35)) + " / DEX 32" };
+    if (L === 40) return { text: "This level: +1 STR, +4 DEX for Titan", base: "STR 176 / DEX 36" };
+    if (L <= 48) return { text: "All 5 AP into STR", base: "STR " + (176 + 5 * (L - 40)) + " / DEX 36" };
+    if (L === 49) return { text: "This level: +3 STR, +2 DEX", base: "STR 219 / DEX 38" };
+    if (L === 50) return { text: "This level: all 5 AP into DEX for Golden Mole", base: "STR 219 / DEX 43" };
+    if (L <= 69) return { text: "All 5 AP into STR", base: "STR " + (219 + 5 * (L - 50)) + " / DEX 43" };
+    if (L === 70) return { text: "This level: +2 STR, +3 DEX", base: "STR 316 / DEX 46" };
+    return { text: "All 5 AP into STR (the guide stops at 70)", base: "STR " + (316 + 5 * (L - 70)) + " / DEX 46" };
+  },
+  weaponsTitle: "Swords and blunt weapons",
+  weapons: [
+    { lv: 1, name: "Wooden Club", atk: "", req: "Maple Island. Best starting weapon for levels 1-4" },
+    { lv: 5, name: "Razor", atk: "", req: "Switch at level 5" },
+    { lv: 10, name: "Wooden Sword", atk: "30", req: "25 STR. River in Perion" },
+    { lv: 15, name: "Sabre or Battle Axe", atk: "32", req: "30 STR, 10 DEX. River in Perion" },
+    { lv: 20, name: "Two-Handed Sword", atk: "40", req: "45 STR, 20 DEX. River in Perion" },
+    { lv: 25, name: "Mithril Axe", atk: "45", req: "50 STR, 20 DEX. River in Perion" },
+    { lv: 30, name: "Mithril Maul", atk: "52", req: "30 total DEX. Two-handed blunt" },
+    { lv: 35, name: "Sledgehammer", atk: "60", req: "35 total DEX. Weaponcrafting 7" },
+    { lv: 40, name: "Titan", atk: "65", req: "40 total DEX. Weaponcrafting 8" },
+    { lv: 45, name: "Spiked Mace", atk: "67", req: "45 total DEX. With only 40 DEX keep Titan" },
+    { lv: 50, name: "Golden Mole", atk: "75", req: "50 total DEX. Keep it to 70" }
+  ],
+  tierNote: "Level 70, unfunded 2H blunt: Power Strike 208,529 DPM, 4th of 11 on single target. Slash Blast on 6 mobs 544,869 DPM, 4th of 9. 3rd best damage per MP.",
+  train: [
+    [1, 9, "Maple Island, then Victoria Island", "Quests. Advance at 10 with Dances with Balrog in Perion"],
+    [10, 19, "The Rain-Forest East of Henesys, An Empty House, Mushroom Garden", "Power Strike"],
+    [20, 29, "Tree Dungeon Forest Up North IV, Dungeon Southern Forest III, Line 1 Area 1", "Power Strike. KPQ with a party from 21"],
+    [30, 39, "Line 1 Area 1, Ant Tunnel II, Caution Falling Down, Forgotten Entrance III (from 36)", "Power Strike, Rush to group"],
+    [40, 49, "Ant Tunnel Park, Deep Ant Tunnel II, Ant Tunnel III, Forgotten Entrance II, Forbidden Entrance (from 46)", "Power Strike with Final Attack"],
+    [50, 59, "The Burnt Land I and III, Forest Up North VIII and IX, Precipice of Darkness, The End of Fleeting Light", "Power Strike with Final Attack"],
+    [60, 100, "Monkey Forest II, The Forest of Evil II, Remains Tomb III, The Burnt Land III, Another Sanctuary", "The guide's 60-70 maps. No guide past 70"]
+  ],
+  extras: function () {
+    return "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
+      "<li>Threaten lowers Speed and WDEF, not enemy Attack. The WDEF cut only helps physical damage.</li>" +
+      "<li>Booster 1 and Threaten 1 already give the full effect. Extra points add duration and power.</li>" +
+      "<li>Leave Final Attack off when Power Strike already one-shots. Each proc costs 16 MP.</li>" +
+      "<li>Do not spam Rush 1. It costs 35 MP.</li>" +
+      "<li>Sword build: swap every blunt skill for its sword version. Sword Mastery adds 20 Accuracy, blunt adds 20% Critical Damage.</li>" +
+      "<li>One-handed with a shield: Guard chance is shield WDEF / (WDEF + 500), at least 5%. Red Cross Shield is 18.0%. Use Shield DEF Scroll: Lesser.</li>" +
+      "<li>Scroll gloves for W.ATK, not Crit Rate.</li>" +
+      "<li>Cast Beginner Recovery on cooldown until 2nd job. Red Potion, Fried Chicken and Meat are 2 HP a meso, Orange and Lemon 1 MP a meso.</li>" +
+      "</ul></div>";
+  }
+};
+CLASSES_ADD["spearman"] = {
+  name: "Spearman",
+  job: "Warrior",
+  tagline: "Longest melee reach in the game. Power Strike plus a 350% Final Attack follow-up, on a polearm for +20 Speed.",
+  lead: "<strong>Polearm build, STR first, DEX only when the next weapon needs it.</strong> First job is the Meso Saver build: max Power Strike and Improved HP Recovery, skip Slash Blast. At 30 take Rush 1, then <strong>max Polearm Mastery and Final Attack: Polearm</strong> before Rush, Iron Will and Booster. Advance at 10 with Dances with Balrog in Perion and take <strong>Henesys citizenship</strong> at 12 for the Supreme Sniper Potion and STR overall scrolls.",
+  advance10: "Dances with Balrog in Perion. Finish the Maple Island quests, sail to Victoria Island and talk to him at level 10. There is no stat requirement.",
+  firstLead: "Meso Saver, NiaMeowDB's default: max Power Strike first, then Improved HP Recovery so potions heal 50% more. Slash Blast is skipped, so you fight one mob at a time; Precise Strikes and Iron Body come last.",
+  firstSkills: [
+    ["Power Strike", 20, "260% damage to one mob, 12 MP at max", 20],
+    ["Slash Blast", 20, "Hits up to 6 mobs from skill level 1, 130% damage, 14 MP and 16 HP at max. Reach 150 px from skill level 11", 0],
+    ["Improved HP Recovery", 15, "Regenerates HP every 10 s. Item HP recovery +50% at 15 (+24% at 3)", 15],
+    ["Max HP Increase", 15, "+25% base Max HP at 15 (+12% at 3). Level 3 unlocks Iron Body", 3],
+    ["Iron Body", 20, "Weapon Def. buff: +20% from the first point, +27% for 405 s at 8", 8],
+    ["Precise Strikes", 15, "+20 Accuracy and +5% Critical Rate at max", 15]
+  ],
+  advanceAt30: "Return to Dances with Balrog in Perion, complete the instructor's test, bring back The Proof of a Hero and choose Spearman",
+  firstSkillsTable: true,
+  first: {
+    steps: [
+      [10, 10, "Power Strike 1"],
+      [11, 13, "Power Strike +3 a level (10 at 13)"],
+      [14, 14, "Improved HP Recovery +3"],
+      [15, 17, "Power Strike +3 a level (19 at 17)"],
+      [18, 18, "Power Strike +1 (maxed at 20), Improved HP Recovery +2 (5)"],
+      [19, 21, "Improved HP Recovery +3 a level (14 at 21)"],
+      [22, 22, "Improved HP Recovery +1 (maxed at 15), Max HP Increase +2"],
+      [23, 23, "Max HP Increase +1 (3, unlocks Iron Body), Precise Strikes +2"],
+      [24, 27, "Precise Strikes +3 a level (14 at 27)"],
+      [28, 28, "Precise Strikes +1 (maxed at 15), Iron Body +2"],
+      [29, 30, "Iron Body +3 a level (8 at 30)"]
+    ],
+    gantt: [
+      ["Power Strike", [[10, 13], [15, 18]]],
+      ["Improved HP Rec.", [[14, 14], [18, 22]]],
+      ["Max HP Increase", [[22, 23]]],
+      ["Precise Strikes", [[23, 28]]],
+      ["Iron Body", [[28, 30]]]
+    ]
+  },
+  second: [
+    [30, 30, "Rush 1"],
+    [31, 31, "Polearm Mastery +3 (unlocks Final Attack: Polearm)"],
+    [32, 32, "Polearm Mastery +2 (5, unlocks Booster), Polearm Booster 1"],
+    [33, 33, "Polearm Mastery +1 (6), Final Attack: Polearm +2"],
+    [34, 37, "Polearm Mastery +3 a level (18 at 37)"],
+    [38, 38, "Polearm Mastery +2 (maxed at 20), Final Attack: Polearm +1 (3)"],
+    [39, 47, "Final Attack: Polearm +3 a level (maxed at 30 at 47)"],
+    [48, 53, "Rush +3 a level (10 at 50, 19 at 53)"],
+    [54, 54, "Rush +1 (maxed at 20), Iron Will +2"],
+    [55, 63, "Iron Will +3 a level (29 at 63)"],
+    [64, 64, "Iron Will +1 (maxed at 30), Polearm Booster +2 (3)"],
+    [65, 69, "Polearm Booster +3 a level (18 at 69)"],
+    [70, 70, "Polearm Booster +2 (maxed at 20), Spear Mastery 1 (spare point)"],
+    [71, 77, "The guide's plan ends at 70. Its spare point goes to Spear Mastery, the only skill left unused by the polearm build"],
+    [78, 100, NO_USE_SP]
+  ],
+  gantt: [
+    ["Rush", [[30, 30], [48, 54]]],
+    ["Polearm Mastery", [[31, 38]]],
+    ["Polearm Booster", [[32, 32], [64, 70]]],
+    ["Final Attack: Polearm", [[33, 33], [38, 47]]],
+    ["Iron Will", [[54, 64]]],
+    ["Spear Mastery", [[70, 77]]]
+  ],
+  markers: [],
+  secondSkills: [
+    ["Polearm Mastery", 20, "Mastery 10 with polearms and +20 Speed", 20],
+    ["Final Attack: Polearm", 30, "25% chance of a 350% follow-up on 1 mob, always a full sweep (144 px). Absorbs 10% of damage as HP, capped at 10% Max HP, at most once every 30 s. 16 MP, stays on 60 s", 30],
+    ["Polearm Booster", 20, "Polearm Attack Speed +2 stages for 300 s, 10 HP and 10 MP", 20],
+    ["Iron Will", 30, "Self only: +50 WDEF and 35% chance to ignore knockback for 300 s, 25 MP", 30],
+    ["Rush", 20, "Dashes 160 and pushes up to 6 mobs, 80% damage, 15 MP. Hit area grows at 11", 20],
+    ["Spear Mastery", 20, "Mastery 10 with spears and a 20% chance to ignore enemy WDEF", 1],
+    ["Final Attack: Spear", 30, "Same as the polearm version, but always a deep thrust (124 px). Needs Spear Mastery 3", 0],
+    ["Spear Booster", 20, "Spear Attack Speed +2 stages for 300 s. Needs Spear Mastery 5", 0]
+  ],
+  ap: function (L) {
+    if (L <= 1) return { text: "Starting stats", base: "STR 12 / DEX 5" };
+    if (L <= 10) return { text: "All 5 AP into STR", base: "STR " + (12 + 5 * (L - 1)) + " / DEX 5" };
+    if (L <= 14) return { text: "All 5 AP into STR", base: "STR " + (57 + 5 * (L - 10)) + " / DEX 5" };
+    if (L === 15) return { text: "STR +2, DEX +3", base: "STR 79 / DEX 8" };
+    if (L <= 18) return { text: "All 5 AP into STR", base: "STR " + (79 + 5 * (L - 15)) + " / DEX 8" };
+    if (L <= 20) return { text: "All 5 AP into DEX for the level 20 weapons", base: "STR 94 / DEX " + (8 + 5 * (L - 18)) };
+    if (L <= 28) return { text: "All 5 AP into STR", base: "STR " + (94 + 5 * (L - 20)) + " / DEX 18" };
+    if (L === 29) return { text: "STR +1, DEX +4", base: "STR 135 / DEX 22" };
+    if (L === 30) return { text: "All 5 AP into DEX for the level 30 weapon", base: "STR 135 / DEX 27" };
+    if (L <= 34) return { text: "All 5 AP into STR", base: "STR " + (135 + 5 * (L - 30)) + " / DEX 27" };
+    if (L === 35) return { text: "All 5 AP into DEX for Axe Pole Arm", base: "STR 155 / DEX 32" };
+    if (L <= 44) return { text: "All 5 AP into STR", base: "STR " + (155 + 5 * (L - 35)) + " / DEX 32" };
+    if (L === 45) return { text: "STR +1, DEX +4", base: "STR 201 / DEX 36" };
+    if (L <= 48) return { text: "All 5 AP into STR", base: "STR " + (201 + 5 * (L - 45)) + " / DEX 36" };
+    if (L === 49) return { text: "STR +3, DEX +2", base: "STR 219 / DEX 38" };
+    if (L === 50) return { text: "All 5 AP into DEX for The Nine Dragons", base: "STR 219 / DEX 43" };
+    if (L <= 69) return { text: "All 5 AP into STR", base: "STR " + (219 + 5 * (L - 50)) + " / DEX 43" };
+    if (L === 70) return { text: "STR +2, DEX +3", base: "STR 316 / DEX 46" };
+    return { text: "All 5 AP into STR (no new weapon to fit before third job)", base: "STR " + (316 + 5 * (L - 70)) + " / DEX 46" };
+  },
+  weaponsTitle: "Polearms (spears work with the Spear skills)",
+  weapons: [
+    { lv: 1, name: "Wooden Club", atk: "", req: "Best for levels 1-4. Switch to the Razor at 5" },
+    { lv: 10, name: "Pole Arm", atk: "35", req: "River in Perion" },
+    { lv: 15, name: "Iron Ball", atk: "40", req: "15 total DEX. River in Perion. The AP plan has 10 total DEX at 15, so keep Pole Arm until you have 15" },
+    { lv: 20, name: "Studded Polearm", atk: "42", req: "20 total DEX. River in Perion" },
+    { lv: 25, name: "Janitor's Mop", atk: "50", req: "No DEX. Weaponcrafting 5 craft" },
+    { lv: 30, name: "Mithril Pole Arm", atk: "55", req: "30 total DEX, Speed 8" },
+    { lv: 35, name: "Axe Pole Arm", atk: "60", req: "35 total DEX, Speed 8. Weaponcrafting 7 craft" },
+    { lv: 40, name: "Crescent Polearm", atk: "65", req: "40 total DEX, Speed 8. Weaponcrafting 8 craft" },
+    { lv: 45, name: "White, Yellow or Indigo Mop", atk: "67", req: "85 STR, no DEX, Speed 7. White +1 ACC, Yellow +1 Avoid, Indigo +20 MP. Ascetic Path (70 W.ATK) needs 45 total DEX" },
+    { lv: 50, name: "The Nine Dragons", atk: "75", req: "50 total DEX, Speed 8. Keep it until 70" }
+  ],
+  train: [
+    [1, 9, "Maple Island", "Quests. Advance at 10 with Dances with Balrog in Perion"],
+    [10, 19, "The Rain-Forest East of Henesys, An Empty House, Mushroom Garden", "Power Strike"],
+    [20, 29, "Tree Dungeon, Forest Up North IV; Dungeon, Southern Forest III; Line 1 Area 1", "Power Strike. KPQ from 21"],
+    [30, 39, "Line 1 Area 1, Forest Up North IV, Ant Tunnel IV, Ant Tunnel III, Forgotten Entrance III (from 36)", "Rush groups mobs, Power Strike finishes"],
+    [40, 49, "Ant Tunnel II, Ant Tunnel III, Excavation Site I, Forgotten Entrance II, Forbidden Entrance (from 46)", "Final Attack: Polearm on with Power Strike"],
+    [50, 59, "The Burnt Land I, The Burnt Land III, The Cave of Evil Eye III, Precipice of Darkness, The End of Fleeting Light", ""],
+    [60, 100, "Remains Tomb III, Forest Up North VIII, The Forest of Evil II, The Burnt Land III, Another Sanctuary", "The guide's maps stop at 70"]
+  ],
+  tierNote: "NiaMeowDB level 70 Unfunded: single target Power Strike 202,104 DPM (7th of 11), multi-target Slash Blast 524,710 DPM on 6 mobs (5th of 9). 2nd best damage per MP on single target.",
+  extras: function () {
+    return "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
+      "<li><strong>Pick one family.</strong> Mastery, Booster and Final Attack only work with the matching weapon. Swapping spear and polearm turns all three off.</li>" +
+      "<li>Polearm averages 2.70x on Power Strike and Slash Blast (60% swings at 3.5x), spear 2.30x. Spear is faster and Spear Mastery ignores WDEF 20% of the time.</li>" +
+      "<li>Keep Final Attack on with Power Strike. With Slash Blast it helps on 2 mobs and costs damage on 4, so turn it off for big packs, and off when Power Strike already one-shots.</li>" +
+      "<li>Final Attack heals at most once every 30 s, up to 10% of your Max HP. It does not replace potions.</li>" +
+      "<li>Rush 1 costs 35 MP. Do not spam it early.</li>" +
+      "<li>Iron Will only buffs you. There is no party buff before third job.</li>" +
+      "<li>Scroll gloves for W.ATK, not Critical Rate. Spearman's Critical Damage is low.</li>" +
+      "<li>Red Potion, Fried Chicken and Meat give 2 HP per meso; Orange and Lemon 1 MP per meso. Skip White and Blue Potions.</li>" +
+      "<li>Third job (Dragon Knight, El Nath) is not out. Nexon plans a test server in early 2027.</li>" +
+      "</ul></div>";
+  }
+};
+CLASSES_ADD["fp"] = {
+  name: "Fire/Poison Wizard",
+  job: "Magician",
+  tagline: "Fire Arrow on single mobs with a 3 second burn, then Poison Breath on packs of up to 6. Second best AoE at 70.",
+  lead: "<strong>INT first, LUK only when the next wand needs it:</strong> 5 LUK at levels 20, 25, 30, 35 and 40, 10 at 49 and 50 for Cromi, and 7 at 54 and 55 for Thorns. Take the <strong>Magic Claw plan</strong> in first job. Max Fire Arrow at 31 to 41, then Meditation and Teleport, then Poison Breath at 55 to 64. Advance at 10 with Grendel the Really Old in Ellinia, and take <strong>Kerning City citizenship</strong> at 12 for its Overall INT and Gloves Magic Attack scrolls.",
+  advance10: "Grendel the Really Old, in the Library in Ellinia.",
+  advanceAt30: "Talk to Grendel the Really Old in Ellinia, take his letter to the Magician Job Instructor in The Forest North of Ellinia, collect 30 Dark Marbles there, and bring The Proof of a Hero back to Grendel",
+  firstLead: "Magic Claw plan: it hits through slopes and platforms, and it lands exactly on Grummash's level 70 first-job split, so you never need an SP Reset Scroll. On flat maps the Energy Bolt plan (EB 20, MMI 3) is cheaper per cast and also works.",
+  firstSkills: [
+    ["Energy Bolt", 20, "130 Basic Attack, 16 MP, 350 px. One point unlocks Magic Claw and is a cheap 8 MP finisher", 1],
+    ["Magic Claw", 20, "65 Basic Attack x 2, 20 MP, 300 px. Hits through walls and platforms", 20],
+    ["Improved MP Recovery", 15, "1% of Max MP every 10 s, +25% MP from potions", 15],
+    ["Max MP Increase", 15, "+25% Max MP (first point gives +10%)", 2],
+    ["Magic Guard", 15, "Moves 80% of incoming damage to MP. Level 3 moves 36%", 3],
+    ["Magic Armor", 20, "+120 WDEF and MDEF for 600 s", 20]
+  ],
+  weaponsTitle: "Wands",
+  tierNote: "Level 70, unfunded build, neutral target (NiaMeowDB, v3.0): single target about 3,080 DPS with Fire Arrow (184,770 per minute, 9th of 11). Multi-target about 10,360 DPS with Poison Breath on 6 mobs (621,676 per minute, 2nd of 9, behind Fighter).",
+  firstSkillsTable: true,
+  first: {
+    steps: [
+      [10, 10, "Energy Bolt 1 (unlocks Magic Claw)"],
+      [11, 11, "Magic Claw +2, Improved MP Recovery 1"],
+      [12, 17, "Magic Claw +3 a level (maxed at 20 at 17)"],
+      [18, 20, "Improved MP Recovery +3 a level (10 at 20)"],
+      [21, 21, "Improved MP Recovery +2 (12), Magic Guard 1 for King Slime in KPQ"],
+      [22, 22, "Improved MP Recovery +3 (maxed at 15)"],
+      [23, 23, "Magic Guard +2 (3, unlocks Magic Armor), Magic Armor 1"],
+      [24, 29, "Magic Armor +3 a level (19 at 29)"],
+      [30, 30, "Magic Armor +1 (maxed at 20), Max MP Increase +2"]
+    ],
+    gantt: [
+      ["Energy Bolt", [[10, 10]]],
+      ["Magic Claw", [[11, 17]]],
+      ["Improved MP Rec.", [[11, 11], [18, 22]]],
+      ["Magic Guard", [[21, 21], [23, 23]]],
+      ["Magic Armor", [[23, 30]]],
+      ["Max MP Increase", [[30, 30]]]
+    ]
+  },
+  second: [
+    [30, 30, "Teleport 1"],
+    [31, 31, "MP Eater 1, Fire Arrow 1, Poison Breath 1"],
+    [32, 40, "Fire Arrow +3 a level (28 at 40)"],
+    [41, 41, "Fire Arrow +2 (maxed at 30), MP Eater +1 (2)"],
+    [42, 42, "MP Eater +1 (3, unlocks Meditation), Meditation 2"],
+    [43, 48, "Meditation +3 a level (maxed at 20 at 48)"],
+    [49, 54, "Teleport +3 a level (19 at 54)"],
+    [55, 55, "Teleport +1 (maxed at 20), Poison Breath +2 (3)"],
+    [56, 64, "Poison Breath +3 a level (maxed at 30 at 64)"],
+    [65, 69, "MP Eater +3 a level (18 at 69)"],
+    [70, 70, "MP Eater +2 (maxed at 20), Slow 1"],
+    [71, 77, "Slow to 20, the only skill left"],
+    [78, 100, NO_USE_SP]
+  ],
+  gantt: [
+    ["Teleport", [[30, 30], [49, 55]]],
+    ["Fire Arrow", [[31, 41]]],
+    ["Poison Breath", [[31, 31], [55, 64]]],
+    ["MP Eater", [[31, 31], [41, 42], [65, 70]]],
+    ["Meditation", [[42, 48]]],
+    ["Slow", [[70, 77]]]
+  ],
+  markers: [],
+  secondSkills: [
+    ["Fire Arrow", 30, "28 MP, 180 Basic Attack, Mastery 10. Burns 3 ticks of 50 Basic Attack over 3 s. +25% on fire-weak mobs, -25% and no burn on fire-resistant", 30],
+    ["Poison Breath", 30, "40 MP, 90 Basic Attack, Mastery 10. Explosion hits up to 6 mobs. 75% poison chance, 40 Basic Attack over 5 s", 30],
+    ["Meditation", 20, "25 MP, party Magic Attack +25 for 300 s", 20],
+    ["MP Eater", 20, "50% chance to absorb 50% of a mob's max MP, at most once every 5 s", 20],
+    ["Teleport", 20, "15 MP, blink 150 px. Level 1 costs 55 MP", 20],
+    ["Slow", 20, "Slows mobs", 1]
+  ],
+  ap: function (L) {
+    if (L <= 1) return { text: "Starting stats", base: "INT 12 / LUK 5" };
+    if (L <= 10) return { text: "All 5 AP into INT", base: "INT " + (12 + 5 * (L - 1)) + " / LUK 5" };
+    if (L <= 19) return { text: "All 5 AP into INT", base: "INT " + (57 + 5 * (L - 10)) + " / LUK 5" };
+    if (L === 20) return { text: "This level: all 5 AP into LUK for Metal Wand", base: "INT 102 / LUK 10" };
+    if (L <= 24) return { text: "All 5 AP into INT", base: "INT " + (102 + 5 * (L - 20)) + " / LUK 10" };
+    if (L === 25) return { text: "This level: all 5 AP into LUK for Ice Wand", base: "INT 122 / LUK 15" };
+    if (L <= 29) return { text: "All 5 AP into INT", base: "INT " + (122 + 5 * (L - 25)) + " / LUK 15" };
+    if (L === 30) return { text: "This level: all 5 AP into LUK for Mithril Wand", base: "INT 142 / LUK 20" };
+    if (L <= 34) return { text: "All 5 AP into INT", base: "INT " + (142 + 5 * (L - 30)) + " / LUK 20" };
+    if (L === 35) return { text: "This level: all 5 AP into LUK for Wizard Wand", base: "INT 162 / LUK 25" };
+    if (L <= 39) return { text: "All 5 AP into INT", base: "INT " + (162 + 5 * (L - 35)) + " / LUK 25" };
+    if (L === 40) return { text: "This level: all 5 AP into LUK for Fairy Wand", base: "INT 182 / LUK 30" };
+    if (L <= 48) return { text: "All 5 AP into INT", base: "INT " + (182 + 5 * (L - 40)) + " / LUK 30" };
+    if (L <= 50) return { text: "This level: all 5 AP into LUK for Cromi at 50", base: "INT 222 / LUK " + (30 + 5 * (L - 48)) };
+    if (L <= 53) return { text: "All 5 AP into INT", base: "INT " + (222 + 5 * (L - 50)) + " / LUK 40" };
+    if (L === 54) return { text: "+3 INT, +2 LUK (for Thorns; keep it in INT until you hold one)", base: "INT 240 / LUK 42" };
+    if (L === 55) return { text: "All 5 AP into LUK (for Thorns; keep it in INT until you hold one)", base: "INT 240 / LUK 47" };
+    if (L <= 70) return { text: "All 5 AP into INT", base: "INT " + (240 + 5 * (L - 55)) + " / LUK 47" };
+    return { text: "All 5 AP into INT (the guide stops at 70)", base: "INT " + (315 + 5 * (L - 70)) + " / LUK 47" };
+  },
+  weapons: [
+    { lv: 1, name: "Wooden Club", atk: "", req: "Best Maple Island weapon through level 4" },
+    { lv: 5, name: "Razor", atk: "", req: "Switch at level 5" },
+    { lv: 10, name: "Wooden Wand", atk: "27", req: "20 INT. Flora the Fairy in Ellinia. The free Beginner's Wooden Wand (26) from the advancement is almost as good" },
+    { lv: 15, name: "Hardwood Wand", atk: "34", req: "30 INT. Flora the Fairy" },
+    { lv: 20, name: "Metal Wand", atk: "41", req: "40 INT, 10 LUK. Flora the Fairy" },
+    { lv: 25, name: "Ice Wand", atk: "48", req: "50 INT, 15 LUK" },
+    { lv: 30, name: "Mithril Wand", atk: "55", req: "60 INT, 20 LUK. Arcforge 6" },
+    { lv: 35, name: "Wizard Wand", atk: "62", req: "70 INT, 25 LUK" },
+    { lv: 40, name: "Fairy Wand", atk: "69", req: "80 INT, 30 LUK. Arcforge 8 (needs a Fairy Wing from Arwen in Ellinia). Skip Arc Staff at 45 and stay on this until Cromi" },
+    { lv: 50, name: "Cromi", atk: "83", req: "100 INT, 40 LUK. The level 70 sample build still uses it" },
+    { lv: 55, name: "Thorns", atk: "87", req: "110 INT, 50 LUK. Not in the game yet: keep Cromi" },
+    { lv: 60, name: "Evil Tale", atk: "97", req: "120 INT, 55 LUK. Not in the game yet" },
+    { lv: 65, name: "Evil Wings", atk: "101", req: "130 INT, 60 LUK. Not in the game yet" },
+    { lv: 70, name: "Angel Wings", atk: "111", req: "140 INT, 65 LUK. Not in the game yet" }
+  ],
+  train: [
+    [1, 9, "Maple Island, then Victoria Island", "Quests. Advance at 10 with Grendel in Ellinia"],
+    [10, 19, "The Rain-Forest East of Henesys, An Empty House", "Magic Claw"],
+    [20, 29, "Transfer Area, Line 1 Area 1, Ant Tunnel II", "Magic Claw. KPQ from 21"],
+    [30, 39, "Line 1 Area 1, Forest Up North IV, Line 2 Area 1, Damp Forest, Forgotten Entrance III (from 36)", "Keep Magic Claw on neutral mobs until Fire Arrow 21 at 38. On fire-weak mobs like Raffles, Fire Arrow wins from 36"],
+    [40, 49, "Excavation Site III, Ant Tunnel II, Ant Tunnel III, Forgotten Entrance II, Forbidden Entrance (from 46)", "Fire Arrow. Raffles and Rafflesias are fire-weak"],
+    [50, 59, "Ant Tunnel IV, Forest Up North IX, Line 2 Area 1, Precipice of Darkness, The End of Fleeting Light", "Fire Arrow. Rotten Mushrooms resist poison. Rafflesias are fire-weak"],
+    [60, 100, "Ant Tunnel III, Forest Up North IX, Another Path, Line 1 Area 2, Another Sanctuary", "Poison Breath where mobs bunch up, Fire Arrow elsewhere. Sporewoods are fire-weak. The guide has no maps past 70"]
+  ],
+  extras: function () {
+    return "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
+      "<li><strong>Always wear a shield.</strong> Pan Lid (Green Mushrooms drop it) blocks 8.1% of hits, more than Esther Shield's 5.3%.</li>" +
+      "<li>Poison Breath beats Fire Arrow only when it hits 3 or more mobs a cast. On 2 mobs it ties Fire Arrow for 40 MP against 28.</li>" +
+      "<li>Fire-weak: Ligator, Jr. Wraith, Cold Eye, Raffle, Rafflesia, Croco, Myewood, Sporewood. Fire-resistant: Fire Boar, Copper Drake, Drake, Malady, Dark Stone Golem, Red Drake. Fire Boar needs Fire Arrow 30 before it beats Magic Claw.</li>" +
+      "<li>Poison does not stack, and Green Mushrooms take no poison damage. Only Fairy 2, 3 and 4 are poison-weak.</li>" +
+      "<li>MP Eater gets nothing from mobs with 0 MP: pigs, Wild Boar, Ligator, Fire Boar, Rocky Mask, Skeledog, Mummydog and the Skeleton Soldiers, Officers and Commanders.</li>" +
+      "<li>Do not spam Teleport 1: it costs 55 MP. Keep Magic Guard off while training (68 mesos per 100 damage at MG 3 against 50 off).</li>" +
+      "<li>Orange and Lemon are the best MP buy at 1 MP per meso. Skip Blue Potion. Scroll gloves for Magic Attack, not Crit Rate.</li>" +
+      "</ul></div>";
+  }
+};
+CLASSES_ADD["cleric"] = {
+  name: "Cleric",
+  job: "Magician",
+  tagline: "Holy Arrow on one mob, Heal on undead. Very tanky, lowest single-target damage of the second jobs.",
+  lead: "<strong>Solo Cleric order:</strong> Holy Arrow maxed at 41, Teleport at 48, Heal at 57, then Bless 20 by 65 and Invincible 20 by 70. Attack with Energy Bolt 20 until Holy Arrow 21 at level 38. AP is INT, with LUK added only to reach the next wand. Advance at 10 with Grendel the Really Old in Ellinia, and take <strong>Kerning City citizenship</strong> at 12 for its INT and glove Magic Attack scrolls.",
+  advance10: "Grendel the Really Old in the Library in Ellinia.",
+  advanceAt30: "Have 3 free ETC slots, talk to Grendel the Really Old in Ellinia, take his letter to the Magician Job Instructor at the top of The Forest North of Ellinia, turn 30 Dark Marbles into The Proof of a Hero, and bring it back to Grendel to choose Cleric",
+  firstLead: "Energy Bolt plan: Energy Bolt 20 by 17, Improved MP Recovery 15 by 22, Magic Guard 3 and Magic Armor 20 by 29, Max MP Increase 3 at 30. The Cleric guide calls this the Meso saver level 30 build.",
+  firstSkillsTable: true,
+  firstSkills: [
+    ["Energy Bolt", 20, "One 130 Basic Attack hit, 350 px range, 16 MP at max", 20],
+    ["Magic Claw", 20, "Two 65 Basic Attack hits that pass through walls and platforms, 20 MP at max. Needs Energy Bolt 1", 0],
+    ["Improved MP Recovery", 15, "1% of Max MP every 10 s, and +25% MP from items at 15", 15],
+    ["Max MP Increase", 15, "+10% Max MP at 1, +12% at 3, +25% at 15. Needs Improved MP Recovery 3", 3],
+    ["Magic Guard", 15, "Moves 36% of damage to MP at 3, 80% at 15", 3],
+    ["Magic Armor", 20, "+120 WDEF and MDEF for 600 s at max. Needs Magic Guard 3", 20]
+  ],
+  first: {
+    steps: [
+      [10, 10, "Energy Bolt 1"],
+      [11, 11, "Energy Bolt +2, Improved MP Recovery 1"],
+      [12, 16, "Energy Bolt +3 a level (18 at 16)"],
+      [17, 17, "Energy Bolt +2 (maxed at 20), Improved MP Recovery +1 (2)"],
+      [18, 20, "Improved MP Recovery +3 a level (11 at 20)"],
+      [21, 21, "Improved MP Recovery +2 (13), Magic Guard 1 for King Slime in KPQ"],
+      [22, 22, "Improved MP Recovery +2 (maxed at 15), Magic Guard +1 (2)"],
+      [23, 23, "Magic Guard +1 (3, unlocks Magic Armor), Magic Armor 2"],
+      [24, 29, "Magic Armor +3 a level (maxed at 20 at 29)"],
+      [30, 30, "Max MP Increase 3"]
+    ],
+    gantt: [
+      ["Energy Bolt", [[10, 17]]],
+      ["Improved MP Rec.", [[11, 11], [17, 22]]],
+      ["Magic Guard", [[21, 23]]],
+      ["Magic Armor", [[23, 29]]],
+      ["Max MP Increase", [[30, 30]]]
+    ]
+  },
+  second: [
+    [30, 30, "Heal 1"],
+    [31, 31, "MP Eater 1, Teleport 1, Heal +1 (2)"],
+    [32, 41, "Holy Arrow +3 a level (21 at 38, maxed at 30 at 41)"],
+    [42, 47, "Teleport +3 a level (19 at 47)"],
+    [48, 48, "Teleport +1 (maxed at 20), Heal +2 (4)"],
+    [49, 56, "Heal +3 a level (28 at 56, larger area from 16)"],
+    [57, 57, "Heal +2 (maxed at 30), Invincible 1"],
+    [58, 58, "Invincible +3 (4)"],
+    [59, 59, "Invincible +1 (5, unlocks Bless), Bless 2"],
+    [60, 65, "Bless +3 a level (maxed at 20 at 65)"],
+    [66, 70, "Invincible +3 a level (maxed at 20 at 70)"],
+    [71, 76, "MP Eater +3 a level, the only skill left (19 at 76)"],
+    [77, 77, "MP Eater +1 (maxed at 20)"],
+    [78, 100, NO_USE_SP]
+  ],
+  gantt: [
+    ["Heal", [[30, 31], [48, 57]]],
+    ["MP Eater", [[31, 31], [71, 77]]],
+    ["Teleport", [[31, 31], [42, 48]]],
+    ["Holy Arrow", [[32, 41]]],
+    ["Invincible", [[57, 59], [66, 70]]],
+    ["Bless", [[59, 65]]]
+  ],
+  markers: [],
+  secondSkills: [
+    ["Holy Arrow", 30, "One mob, 170 Basic Attack, 28 MP. +25% on holy-weak mobs", 30],
+    ["Heal", 30, "27 MP, 100% Recovery Rate. Damages undead only. Larger area from 16. Six shared target slots", 30],
+    ["Bless", 20, "Party takes 15% less damage, Heal recovers 10% more, 300 s", 20],
+    ["Invincible", 20, "20% less damage from monster touches, 300 s", 20],
+    ["Teleport", 20, "15 MP, 150 distance", 20],
+    ["MP Eater", 20, "50% chance to absorb 50% of a mob's Max MP, at most once every 5 s", 1]
+  ],
+  ap: function (L) {
+    if (L <= 1) return { text: "Starting stats", base: "INT 12 / LUK 5" };
+    if (L <= 10) return { text: "All 5 AP into INT", base: "INT " + (12 + 5 * (L - 1)) + " / LUK 5" };
+    if (L <= 30) {
+      var luk = 5 + 5 * [20, 25, 30].filter(function (x) { return x <= L; }).length;
+      var int_ = 57 + 5 * (L - 10) - (luk - 5);
+      var isLukLevel = L === 20 || L === 25 || L === 30;
+      return { text: isLukLevel ? "This level: all 5 AP into LUK for the next wand" : "All 5 AP into INT", base: "INT " + int_ + " / LUK " + luk };
+    }
+    if (L <= 34) return { text: "All 5 AP into INT", base: "INT " + (142 + 5 * (L - 30)) + " / LUK 20" };
+    if (L === 35) return { text: "This level: all 5 AP into LUK for Wizard Wand", base: "INT 162 / LUK 25" };
+    if (L <= 39) return { text: "All 5 AP into INT", base: "INT " + (162 + 5 * (L - 35)) + " / LUK 25" };
+    if (L === 40) return { text: "This level: all 5 AP into LUK for Fairy Wand", base: "INT 182 / LUK 30" };
+    if (L <= 48) return { text: "All 5 AP into INT", base: "INT " + (182 + 5 * (L - 40)) + " / LUK 30" };
+    if (L <= 50) return { text: "This level: all 5 AP into LUK for Cromi", base: "INT 222 / LUK " + (30 + 5 * (L - 48)) };
+    if (L <= 53) return { text: "All 5 AP into INT", base: "INT " + (222 + 5 * (L - 50)) + " / LUK 40" };
+    if (L === 54) return { text: "+3 INT, +2 LUK for Thorns", base: "INT 240 / LUK 42" };
+    if (L === 55) return { text: "This level: all 5 AP into LUK for Thorns (Dark Moon Shoes add 3)", base: "INT 240 / LUK 47" };
+    if (L <= 70) return { text: "All 5 AP into INT", base: "INT " + (240 + 5 * (L - 55)) + " / LUK 47" };
+    return { text: "All 5 AP into INT (the guide stops at 70)", base: "INT " + (315 + 5 * (L - 70)) + " / LUK 47" };
+  },
+  weaponsTitle: "Wands (a staff works too, always with a shield)",
+  weapons: [
+    { lv: 1, name: "Wooden Club, then Razor at 5", atk: "", req: "" },
+    { lv: 10, name: "Wooden Wand", atk: "27", req: "20 INT. Flora the Fairy in Ellinia. The free Beginner's Wooden Wand (26) comes with the advancement" },
+    { lv: 15, name: "Hardwood Wand", atk: "34", req: "30 INT. Flora's shop" },
+    { lv: 20, name: "Metal Wand", atk: "41", req: "40 INT, 10 LUK. Flora's shop" },
+    { lv: 25, name: "Ice Wand", atk: "48", req: "50 INT, 15 LUK" },
+    { lv: 30, name: "Mithril Wand", atk: "55", req: "60 INT, 20 LUK. Arcforge 6" },
+    { lv: 35, name: "Wizard Wand", atk: "62", req: "70 INT, 25 LUK" },
+    { lv: 40, name: "Fairy Wand", atk: "69", req: "80 INT, 30 LUK. Arcforge 8 (one Fairy Wing). Skip Arc Staff at 45" },
+    { lv: 50, name: "Cromi", atk: "83", req: "100 INT, 40 LUK. Keep level 50 gear to 70" },
+    { lv: 55, name: "Thorns", atk: "87", req: "110 INT, 50 LUK. 47 base LUK plus 3 from Dark Moon Shoes" },
+    { lv: 60, name: "Evil Tale", atk: "97", req: "120 INT, 55 LUK. Not in the game yet" },
+    { lv: 65, name: "Evil Wings", atk: "101", req: "130 INT, 60 LUK. Not in the game yet" },
+    { lv: 70, name: "Angel Wings", atk: "111", req: "140 INT, 65 LUK. Not in the game yet" }
+  ],
+  tierNote: "Level 70 single target: 129,132 damage per minute with Holy Arrow on a neutral target (unfunded), 11th of 11 second-job builds. No multi-target ranking: Holy Arrow hits one mob and Heal only damages undead.",
+  train: [
+    [1, 9, "Maple Island, then Victoria Island", "Quests. Advance at 10 with Grendel in the Ellinia Library"],
+    [10, 19, "The Rain-Forest East of Henesys, An Empty House", "Energy Bolt"],
+    [20, 29, "Transfer Area, Line 1 <Area 1>, Ant Tunnel II", "Energy Bolt. KPQ from 21"],
+    [30, 39, "Line 1 <Area 1>, Transfer Area (34+), Ant Tunnel III (37+), Damp Forest, Forgotten Entrance III (36+)", "Energy Bolt until Holy Arrow 21 at 38"],
+    [40, 49, "Excavation Site III, Ant Tunnel III, Line 1 <Area 2> (47+), Forgotten Entrance II, Forbidden Entrance (46+)", "Holy Arrow. From 44, Energy Bolt 20 also one-shots Horny and Zombie Mushrooms for less MP"],
+    [50, 59, "Line 1 <Area 4>, The Burnt Land III, Line 2 <Area 1>, Precipice of Darkness, The End of Fleeting Light", "Holy Arrow. Heal damages the undead in Precipice of Darkness"],
+    [60, 100, "Forest Up North VIII and IX (Tree Dungeon), Line 2 <Area 3>, Line 1 <Area 4>, Line 2 <Area 1>, Another Sanctuary", "Holy Arrow. Heal damages Rotten Mushrooms and Sporewoods in Another Sanctuary. Guide maps stop at 70"]
+  ],
+  extras: function () {
+    return "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
+      "<li><strong>Heal instead of HP potions.</strong> Heal 2 restores about 110 HP for 12 MP at level 31, about 12 mesos. The same HP costs about 55 mesos in potions.</li>" +
+      "<li>Heal only damages undead and shares six target slots. You and party members come first, so more targets means less damage each. Step away from Zombie Mushrooms before you heal yourself.</li>" +
+      "<li>Holy-weak is not the same as undead. Malady and Dark Stone Golem take extra Holy Arrow damage but no Heal damage. Fairy 2, 3 and 4 resist holy.</li>" +
+      "<li>Bless before Invincible on every build: Bless cuts all damage by 15% and boosts Heal. Invincible 20 only cuts touch damage, by 20%.</li>" +
+      "<li>MP Eater gets nothing from mobs with 0 MP: Pig, Ribbon Pig, Wild Boar, Ligator, Fire Boar, Rocky Mask, Skeledog, Mummydog and the Skeleton line.</li>" +
+      "<li>From level 44, Energy Bolt 20 (16 MP) one-shots Horny and Zombie Mushrooms like Holy Arrow 30 (28 MP). Save MP there.</li>" +
+      "<li>Pan Lid blocks more than Esther Shield (8.09% against 5.30% Guard chance). Scroll gloves for Magic Attack, not Crit Rate. Keep Magic Guard off while training.</li>" +
+      "<li>Other orders in the guide: Party Support maxes Heal at 41 and Bless at 49 and leaves Holy Arrow to 61-70. Meso Saver keeps Teleport at 1 and maxes MP Eater by 48.</li>" +
+      "</ul></div>";
+  }
+};
+CLASSES_ADD["hunter"] = {
+  name: "Hunter",
+  job: "Bowman",
+  tagline: "Arrow Bomb on packs of six, Arrow Blow on single mobs. Long range, huge Accuracy, low HP.",
+  lead: "<strong>DEX first, with STR raised only to the next bow's requirement:</strong> bows need STR equal to their level, so STR lands at 28 at 30 and 48 at 50. Max Arrow Blow at 18, then Critical Shot, Eye of Amazon and Power Knockback 11 by 30. As a Hunter, take Arrow Bomb 1 at 30, max Bow Mastery and unlock Booster and Soul Arrow, then max Arrow Bomb from 40. Advance at 10 with Athena Pierce in Henesys, and take <strong>Henesys citizenship</strong> at 12 for Supreme Sniper Potions, cheap Bronze Arrows and Gloves Attack scrolls.",
+  advance10: "Athena Pierce in Henesys. There is no stat requirement in Classic World.",
+  advanceAt30: "Talk to Athena Pierce in Henesys, take her letter to the Bowman Job Instructor at The Road to the Dungeon, collect 30 Dark Marbles for The Proof of a Hero, and bring it back to Athena to choose Hunter",
+  firstLead: "Raise Arrow Blow, with one point of Eye at 12 and Eye 3 at 15 for range. Max Arrow Blow at 18 and Critical Shot at 23, max Eye at 27, then finish on Power Knockback 11 to push up to five mobs away. Focus and Double Shot stay empty.",
+  firstSkillsTable: true,
+  firstSkills: [
+    ["Arrow Blow", 20, "240% damage on one mob for 14 MP and one arrow", 20],
+    ["Double Shot", 20, "Two 120% arrows for 16 MP and two arrows: one mob twice, or two mobs once each. Needs Arrow Blow 1", 0],
+    ["Critical Shot", 15, "+20% Critical Rate and +15% Critical Damage", 15],
+    ["The Eye of Amazon", 15, "+120 px bow and crossbow range", 15],
+    ["Focus", 20, "Accuracy and Evasion buff: +14 each for 170 s at level 10. Needs Eye of Amazon 3", 0],
+    ["Power Knockback", 15, "At level 11: always crits for 155% on up to five mobs, pushes them 180 px, 9 MP", 11]
+  ],
+  first: {
+    steps: [
+      [10, 10, "Arrow Blow 1"],
+      [11, 11, "Arrow Blow +3 (4)"],
+      [12, 12, "Arrow Blow +2 (6), Eye of Amazon 1"],
+      [13, 14, "Arrow Blow +3 a level (12 at 14)"],
+      [15, 15, "Arrow Blow +1 (13), Eye +2 (3, +60 px range, unlocks Focus)"],
+      [16, 17, "Arrow Blow +3 a level (19 at 17)"],
+      [18, 18, "Arrow Blow +1 (maxed at 20), Critical Shot 2"],
+      [19, 22, "Critical Shot +3 a level (14 at 22)"],
+      [23, 23, "Critical Shot +1 (maxed at 15), Eye +2 (5)"],
+      [24, 26, "Eye +3 a level (14 at 26)"],
+      [27, 27, "Eye +1 (maxed at 15), Power Knockback 2"],
+      [28, 29, "Power Knockback +3 a level (8 at 29: four mobs, 180 px push)"],
+      [30, 30, "Power Knockback +3 (11: up to five mobs for 9 MP)"]
+    ],
+    gantt: [
+      ["Arrow Blow", [[10, 18]]],
+      ["Eye of Amazon", [[12, 12], [15, 15], [23, 27]]],
+      ["Critical Shot", [[18, 23]]],
+      ["Power Knockback", [[27, 30]]]
+    ]
+  },
+  second: [
+    [30, 30, "Arrow Bomb 1 (six-target explosion, 30% stun). Keep Arrow Blow for single mobs"],
+    [31, 31, "Bow Mastery +3"],
+    [32, 32, "Bow Mastery +2 (5), Bow Booster 1"],
+    [33, 33, "Bow Mastery +2 (7), Final Attack: Bow 1"],
+    [34, 37, "Bow Mastery +3 a level (19 at 37)"],
+    [38, 38, "Bow Mastery +1 (maxed at 20), Bow Booster +2 (3)"],
+    [39, 39, "Bow Booster +2 (5, unlocks Soul Arrow), Soul Arrow 1"],
+    [40, 48, "Arrow Bomb +3 a level (28 at 48)"],
+    [49, 49, "Arrow Bomb +2 (maxed at 30), Final Attack +1 (2)"],
+    [50, 58, "Final Attack +3 a level (29 at 58)"],
+    [59, 59, "Final Attack +1 (maxed at 30), Amazon's Judgement 1, Bow Booster +1 (6)"],
+    [60, 63, "Soul Arrow +10 (11), Bow Booster +2 (8)"],
+    [64, 64, "Bow Booster +2 (10), Amazon's Judgement +1 (2)"],
+    [65, 70, "Amazon's Judgement +3 a level (maxed at 20 at 70)"],
+    [71, 73, "Bow Booster +3 a level (19 at 73). Past the guide's table: only Booster and Soul Arrow are left"],
+    [74, 74, "Bow Booster +1 (maxed at 20), Soul Arrow +2 (13)"],
+    [75, 76, "Soul Arrow +3 a level (19 at 76)"],
+    [77, 77, "Soul Arrow +1 (maxed at 20). Every 2nd-job skill is now maxed, 2 SP spare"],
+    [78, 100, NO_USE_SP]
+  ],
+  gantt: [
+    ["Arrow Bomb", [[30, 30], [40, 49]]],
+    ["Bow Mastery", [[31, 38]]],
+    ["Bow Booster", [[32, 32], [38, 39], [59, 64], [71, 74]]],
+    ["Final Attack: Bow", [[33, 33], [49, 59]]],
+    ["Soul Arrow: Bow", [[39, 39], [60, 63], [74, 77]]],
+    ["Amazon's Judgement", [[59, 59], [64, 70]]]
+  ],
+  markers: [],
+  secondSkills: [
+    ["Arrow Bomb", 30, "130% damage, explosion hits up to 6 mobs, 60% chance to stun for 2 s, 28 MP", 30],
+    ["Bow Mastery", 20, "Bow Mastery level 10, Critical Rate +10%, Speed +10", 20],
+    ["Final Attack: Bow", 30, "Toggle for 60 s. 25% chance per attack skill to fire three 120% arrows at up to 3 mobs, 20 MP", 30],
+    ["Amazon's Judgement", 20, "Every critical hit slows the mob by 35 Speed for 5 s", 20],
+    ["Bow Booster", 20, "Bow attack speed +2 stages, 300 s at max (190 s for 21 HP and 21 MP at level 10)", 10],
+    ["Soul Arrow: Bow", 20, "Attack without using arrows, 300 s for 5 MP at max (180 s for 15 MP at level 11). Arrows add no W.ATK while it is on", 11]
+  ],
+  ap: function (L) {
+    // [last level of the band, STR per level, DEX per level, text]
+    var plan = [
+      [13, 0, 5, "All 5 AP into DEX"],
+      [15, 5, 0, "All 5 AP into STR for the Composite Bow (15 STR)"],
+      [19, 0, 5, "All 5 AP into DEX"],
+      [20, 3, 2, "+3 STR, +2 DEX for the Hunter's Bow (20 STR, 2 more from armor)"],
+      [24, 0, 5, "All 5 AP into DEX"],
+      [25, 5, 0, "All 5 AP into STR for the Battle Bow (25 STR)"],
+      [29, 0, 5, "All 5 AP into DEX"],
+      [30, 5, 0, "All 5 AP into STR for the Ryden (30 STR)"],
+      [34, 0, 5, "All 5 AP into DEX"],
+      [35, 5, 0, "All 5 AP into STR for the Red Viper (35 STR)"],
+      [39, 0, 5, "All 5 AP into DEX"],
+      [40, 5, 0, "All 5 AP into STR for the Vaulter 2000 (40 STR)"],
+      [48, 0, 5, "All 5 AP into DEX"],
+      [50, 5, 0, "All 5 AP into STR for the Olympus (50 STR, 2 from Green Jack Boots)"],
+      [100, 0, 5, "All 5 AP into DEX"]
+    ];
+    if (L <= 1) return { text: "Starting stats", base: "STR 5 / DEX 12" };
+    if (L <= 10) return { text: "All 5 AP into DEX", base: "STR 5 / DEX " + (12 + 5 * (L - 1)) };
+    var str = 5, dex = 57, text = "", lv = 11;
+    for (var i = 0; i < plan.length; i++) {
+      while (lv <= plan[i][0] && lv <= L) {
+        str += plan[i][1];
+        dex += plan[i][2];
+        text = plan[i][3];
+        lv++;
+      }
+      if (lv > L) break;
+    }
+    return { text: text, base: "STR " + str + " / DEX " + dex };
+  },
+  weapons: [
+    { lv: 1, name: "Wooden Club", atk: "", req: "Best early Maple Island weapon through level 4" },
+    { lv: 5, name: "Razor", atk: "", req: "Better than the club once you can equip it" },
+    { lv: 10, name: "War Bow", atk: "30", req: "25 DEX. Karl in Henesys. The free Beginner's War Bow (29 W.ATK) comes with the advancement" },
+    { lv: 15, name: "Composite Bow", atk: "35", req: "15 STR, 35 DEX. Karl's shop" },
+    { lv: 20, name: "Hunter's Bow", atk: "42", req: "20 STR, 45 DEX. Karl's shop" },
+    { lv: 25, name: "Battle Bow", atk: "44", req: "25 STR, 55 DEX. Karl's shop. Fast 5" },
+    { lv: 30, name: "Ryden", atk: "50", req: "30 STR, 65 DEX. Woodcrafting 6. +1 STR" },
+    { lv: 35, name: "Red Viper", atk: "52", req: "35 STR, 75 DEX. Fast speed" },
+    { lv: 40, name: "Vaulter 2000", atk: "60", req: "40 STR, 85 DEX. Woodcrafting 8 if your crafting kept up" },
+    { lv: 45, name: "Magical Destruction Bow", atk: "65", req: "45 STR, 95 DEX. Needs 7 STR from gear on this plan, otherwise keep the Vaulter until Olympus" },
+    { lv: 50, name: "Olympus", atk: "70", req: "50 STR, 105 DEX. Keep it to 70: later bows need Ossyria, not open yet" }
+  ],
+  train: [
+    [1, 9, "Maple Island, then Victoria Island", "Quests. Advance at 10 with Athena Pierce in Henesys"],
+    [10, 19, "Dungeon, Southern Forest I, or Mushroom Garden", "Arrow Blow"],
+    [20, 30, "Tree Dungeon, Forest Up North IV, Transfer Area, Line 1 Area 1", "Arrow Blow. KPQ from 21"],
+    [31, 39, "Transfer Area, Line 1 Area 1, Dark Cave, Damp Forest", "Forgotten Entrance III from 36"],
+    [40, 49, "Tree Dungeon, Monkey Forest I, Line 1 Area 1, Ant Tunnel IV", "Arrow Bomb. Forgotten Entrance II, Forbidden Entrance from 46"],
+    [50, 59, "Remains (Tomb) III, Ant Tunnel IV, Monkey Forest I", "Precipice of Darkness and The End of Fleeting Light in Forgotten Hollow"],
+    [60, 100, "Camp 1, Camp 2, Remains (Tomb) III, Monkey Forest I", "Another Sanctuary in Forgotten Hollow too"]
+  ],
+  tierNote: "Level 70, unfunded (NiaMeowDB): single target 202,991 damage per minute with Double Shot, 5th of 11. Six targets 585,385 per minute with Arrow Bomb, 3rd of 9.",
+  weaponsTitle: "Bows",
+  extras: function () {
+    return "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
+      "<li><strong>Keep your distance.</strong> Inside 60 px your bow whacks, a weak melee swing. Use platforms, Eye's range and Power Knockback to keep mobs out.</li>" +
+      "<li>Arrow Blow or Double Shot reach the same 240% at max. Arrow Blow costs 14 MP and one arrow, Double Shot 16 MP and two. An SP Reset Scroll (7,000 NX) can move Arrow Blow into Double Shot later.</li>" +
+      "<li>Arrow Bomb needs grouped mobs. Spread-out mobs waste its 28 MP, and it is annoying on high ping.</li>" +
+      "<li>Final Attack: keep it on with Double Shot. With Arrow Bomb it helps on two mobs and costs damage on four, so turn it off for big groups. Each proc uses 3 arrows unless Soul Arrow is on.</li>" +
+      "<li>Carry several arrow stacks. Plain arrows are 1 meso each. Henesys citizenship grade 3 sells Bronze Arrows (+1 W.ATK) for 2 mesos, and Woodcrafting 7 makes Iron Arrows.</li>" +
+      "<li>Scroll gloves for W.ATK, not Critical Rate. Five Attack scrolls beat five Crit scrolls even with Critical Shot.</li>" +
+      "<li>Bows are two-handed, so no shield. Hunters are among the squishiest classes: Red Potion, Fried Chicken or Meat for HP, Orange or Lemon for MP.</li>" +
+      "<li>Cast Beginner Recovery on cooldown until 2nd job. Each cast saves about 21 mesos of potions.</li>" +
+      "</ul></div>";
+  }
+};
+CLASSES_ADD["xbow"] = {
+  name: "Crossbowman",
+  job: "Bowman",
+  tagline: "Iron Arrow pierces six mobs in a line. Heavier hits than bows, slower attacks, strong damage per MP.",
+  lead: "<strong>DEX first, STR only when the next crossbow needs it.</strong> First job maxes Arrow Blow, Critical Shot and The Eye of Amazon, then ends on Power Knockback 11. In second job take Iron Arrow 1, max Crossbow Mastery, then max Iron Arrow from 40 and Final Attack from 50. Take <strong>Henesys citizenship</strong> at 12 for Supreme Sniper Potions, cheap Bronze Arrows and Gloves Attack scrolls.",
+  advance10: "Athena Pierce in Henesys. Classic World has no stat requirement for the advancement.",
+  advanceAt30: "Talk to Athena Pierce in Henesys, take her letter to the Bowman Job Instructor at The Road to the Dungeon, collect 30 Dark Marbles in the test for The Proof of a Hero, and bring it back to Athena to choose Crossbowman",
+  firstLead: "Max Arrow Blow by 18 with Eye of Amazon 3 picked up on the way, then Critical Shot to 15, Eye to 15, and Power Knockback 11 at 30. Focus and Double Shot stay empty.",
+  firstSkills: [
+    ["Arrow Blow", 20, "Single arrow, 240% damage for 14 MP and one arrow at max", 20],
+    ["Double Shot", 20, "Two 120% arrows for 16 MP and two arrows at max. Needs Arrow Blow 1", 0],
+    ["Critical Shot", 15, "+20% Critical Rate and +15% Critical Damage at max", 15],
+    ["The Eye of Amazon", 15, "+120 px bow and crossbow range at max", 15],
+    ["Focus", 20, "Accuracy and Evasion buff (Lv 10: +14 each for 170 s). Needs Eye 3", 0],
+    ["Power Knockback", 15, "Lv 11: always crits for 155% on up to 5 mobs, pushes them 180 px, 9 MP", 11]
+  ],
+  weaponsTitle: "Crossbows",
+  tierNote: "Level 70, unfunded (NiaMeowDB, v3.0): single target about 202,500 damage per minute with Double Shot (3,375 a second), 6th of 11. Multi-target about 509,900 per minute with Iron Arrow on 6 mobs, 6th of 9.",
+  first: {
+    steps: [
+      [10, 10, "Arrow Blow 1"],
+      [11, 11, "Arrow Blow +3 (4)"],
+      [12, 12, "Arrow Blow +2 (6), The Eye of Amazon 1"],
+      [13, 14, "Arrow Blow +3 a level (12 at 14)"],
+      [15, 15, "Arrow Blow +1 (13), Eye +2 (3, unlocks Focus)"],
+      [16, 17, "Arrow Blow +3 a level (19 at 17)"],
+      [18, 18, "Arrow Blow +1 (maxed at 20), Critical Shot 2"],
+      [19, 22, "Critical Shot +3 a level (14 at 22)"],
+      [23, 23, "Critical Shot +1 (maxed at 15), Eye +2 (5)"],
+      [24, 26, "Eye +3 a level (14 at 26)"],
+      [27, 27, "Eye +1 (maxed at 15), Power Knockback 2"],
+      [28, 29, "Power Knockback +3 a level (8 at 29: four targets, 180 px push)"],
+      [30, 30, "Power Knockback +3 (11: up to five mobs for 9 MP)"]
+    ],
+    gantt: [
+      ["Arrow Blow", [[10, 18]]],
+      ["Eye of Amazon", [[12, 12], [15, 15], [23, 27]]],
+      ["Critical Shot", [[18, 23]]],
+      ["Power Knockback", [[27, 30]]]
+    ]
+  },
+  second: [
+    [30, 30, "Iron Arrow 1"],
+    [31, 31, "Crossbow Mastery +3"],
+    [32, 32, "Crossbow Mastery +2 (5), Crossbow Booster 1"],
+    [33, 33, "Crossbow Mastery +2 (7), Final Attack: Crossbow 1 (turn it on for single mobs)"],
+    [34, 37, "Crossbow Mastery +3 a level (19 at 37)"],
+    [38, 38, "Crossbow Mastery +1 (maxed at 20), Crossbow Booster +2 (3)"],
+    [39, 39, "Crossbow Booster +2 (5), Soul Arrow: Crossbow 1"],
+    [40, 48, "Iron Arrow +3 a level (28 at 48)"],
+    [49, 49, "Iron Arrow +2 (maxed at 30), Amazon's Judgement 1"],
+    [50, 58, "Final Attack +3 a level (28 at 58)"],
+    [59, 59, "Final Attack +2 (maxed at 30), Crossbow Booster +1 (6)"],
+    [60, 63, "Soul Arrow +10 (11) and Crossbow Booster +2 (8) over these four levels"],
+    [64, 64, "Crossbow Booster +2 (10), Amazon's Judgement +1 (2)"],
+    [65, 70, "Amazon's Judgement +3 a level (maxed at 20 at 70)"],
+    [71, 73, "Past the guide: Crossbow Booster +3 a level (19 at 73)"],
+    [74, 74, "Crossbow Booster +1 (maxed at 20), Soul Arrow +2 (13)"],
+    [75, 77, "Soul Arrow +3, +3, +1 (maxed at 20 at 77). 2 SP left over"],
+    [78, 100, NO_USE_SP]
+  ],
+  gantt: [
+    ["Iron Arrow", [[30, 30], [40, 49]]],
+    ["Crossbow Mastery", [[31, 38]]],
+    ["Crossbow Booster", [[32, 32], [38, 39], [59, 64], [71, 74]]],
+    ["Final Attack", [[33, 33], [50, 59]]],
+    ["Soul Arrow", [[39, 39], [60, 63], [74, 77]]],
+    ["Amazon's Judgement", [[49, 49], [64, 70]]]
+  ],
+  markers: [],
+  secondSkills: [
+    ["Iron Arrow", 30, "Pierces up to 6 mobs, 180% for 28 MP. Each later mob takes 80% of the one before", 30],
+    ["Crossbow Mastery", 20, "Mastery 10 (higher minimum roll), Critical Damage +20%", 20],
+    ["Final Attack: Crossbow", 30, "25% chance to add a 360% single-target hit, 20 MP and 1 arrow a proc", 30],
+    ["Crossbow Booster", 20, "Attack speed +2 stages, 300 s for 10 HP and 10 MP", 10],
+    ["Soul Arrow: Crossbow", 20, "Attack without using arrows, 300 s for 5 MP. Arrows add no W.ATK while on", 11],
+    ["Amazon's Judgement", 20, "Every critical hit slows the mob by 35 Speed for 5 s", 20]
+  ],
+  ap: function (L) {
+    if (L <= 1) return { text: "Starting stats", base: "STR 5 / DEX 12" };
+    if (L <= 10) return { text: "All 5 AP into DEX", base: "STR 5 / DEX " + (12 + 5 * (L - 1)) };
+    if (L <= 19) return { text: "All 5 AP into DEX", base: "STR 5 / DEX " + (57 + 5 * (L - 10)) };
+    if (L === 20) return { text: "STR +4, DEX +1 for the Balanche (armor adds 2 STR)", base: "STR 9 / DEX 103" };
+    if (L <= 24) return { text: "All 5 AP into DEX", base: "STR 9 / DEX " + (103 + 5 * (L - 20)) };
+    if (L === 25) return { text: "All 5 AP into STR for the Mountain Crossbow", base: "STR 14 / DEX 123" };
+    if (L <= 29) return { text: "All 5 AP into DEX", base: "STR 14 / DEX " + (123 + 5 * (L - 25)) };
+    if (L === 30) return { text: "STR +4, DEX +1 for the Eagle Crow", base: "STR 18 / DEX 144" };
+    if (L <= 38) return { text: "All 5 AP into DEX", base: "STR 18 / DEX " + (144 + 5 * (L - 30)) };
+    if (L <= 40) return { text: "All 5 AP into STR for the Heckler", base: "STR " + (18 + 5 * (L - 38)) + " / DEX 184" };
+    if (L <= 48) return { text: "All 5 AP into DEX", base: "STR 28 / DEX " + (184 + 5 * (L - 40)) };
+    if (L <= 50) return { text: "All 5 AP into STR for the Rower", base: "STR " + (28 + 5 * (L - 48)) + " / DEX 224" };
+    if (L <= 68) return { text: "All 5 AP into DEX", base: "STR 38 / DEX " + (224 + 5 * (L - 50)) };
+    if (L <= 70) return { text: "All 5 AP into STR (the guide's level 70 build: Dark Garner gloves need 50 STR)", base: "STR " + (38 + 5 * (L - 68)) + " / DEX 314" };
+    return { text: "All 5 AP into DEX. No new crossbow until later updates", base: "STR 48 / DEX " + (314 + 5 * (L - 70)) };
+  },
+  weapons: [
+    { lv: 1, name: "Wooden Club", atk: "", req: "Best early basic-attack weapon on Maple Island" },
+    { lv: 5, name: "Razor", atk: "", req: "Switch at level 5" },
+    { lv: 10, name: "Crossbow", atk: "32", req: "25 DEX. Karl in Henesys. A free Beginner's War Bow (29 W.ATK) also comes with the advancement" },
+    { lv: 15, name: "Battle Crossbow", atk: "37", req: "35 DEX, no STR. Karl in Henesys" },
+    { lv: 20, name: "Balanche", atk: "39", req: "10 STR, 45 DEX. Average 6 speed. Karl in Henesys" },
+    { lv: 25, name: "Mountain Crossbow", atk: "47", req: "15 STR, 55 DEX. Karl in Henesys" },
+    { lv: 30, name: "Eagle Crow", atk: "52", req: "20 STR, 65 DEX. +1 DEX. Woodcrafting 6" },
+    { lv: 40, name: "Heckler", atk: "59", req: "30 STR, 85 DEX. Average speed. Vaulter 2000 has 60 W.ATK at the same speed" },
+    { lv: 50, name: "Rower", atk: "72", req: "40 STR, 105 DEX. Slow speed. Keep it to 70: Golden Crow and Gross Jaeger are not in the game yet" }
+  ],
+  train: [
+    [1, 9, "Maple Island, then Victoria Island", "Quests. Advance at 10 with Athena Pierce in Henesys"],
+    [10, 19, "Dungeon, Southern Forest I, or Mushroom Garden", "Arrow Blow. Keep room to shoot"],
+    [20, 30, "Tree Dungeon, Forest Up North IV, Transfer Area, Line 1 Area 1", "Arrow Blow. KPQ from 21 with a party"],
+    [31, 39, "Transfer Area, Line 1 Area 1, Dark Cave, Damp Forest", "Forgotten Entrance III from 36"],
+    [40, 49, "Ant Tunnel IV, Ant Tunnel III, Dark Cave, Forgotten Entrance II", "Iron Arrow. Forbidden Entrance from 46"],
+    [50, 59, "Remains Tomb III, Monkey Forest II, Tree Dungeon Monkey Forest I, The Burnt Land IV", "Also Precipice of Darkness, The End of Fleeting Light"],
+    [60, 100, "Camp 1, Remains Tomb III, Lorang and Clang, Tree Dungeon Monkey Forest I", "Also Another Sanctuary. Long flat lanes keep Iron Arrow on six mobs"]
+  ],
+  extras: function () {
+    return "<h3>Tips</h3><div class=\"card\"><ul class=\"tight\">" +
+      "<li>Iron Arrow loses 20% on each later mob it pierces: 100%, 80%, 64%, 51%, 41%, 33%. Pick long flat lanes, not stacked platforms.</li>" +
+      "<li>Inside 60 px the crossbow whacks instead of firing. Keep distance and use Power Knockback to push mobs back.</li>" +
+      "<li>Crossbows are two-handed, so no shield.</li>" +
+      "<li>Final Attack only hits one mob, and each proc replays the shot animation. Turn it off on packs of three or more once Iron Arrow is maxed.</li>" +
+      "<li>Soul Arrow saves arrows, but arrows add no W.ATK while it is on.</li>" +
+      "<li>The December 9 update raised the crossbow shot multiplier from 2.5 to 2.7.</li>" +
+      "<li>Scroll gloves for W.ATK, not Critical Rate. W.ATK still wins at level 70.</li>" +
+      "<li>Orange and Lemon give 1 MP per meso. Red Potion, Fried Chicken and Meat are the HP buys.</li>" +
+      "</ul></div>";
+  }
+};
 
   // ---------- helpers ----------
   function inRange(rows, L) {
@@ -1504,7 +2487,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
   // Grade, contribution for that grade, character level needed (release client, OSMS datamine).
   var CIT_GRADES = [[1, 0, 12], [2, 1500, 17], [3, 3500, 22], [4, 6000, 27], [5, 9000, 32], [6, 12500, 37], [7, 16500, 42], [8, 21000, 47], [9, 26000, 52], [10, 32000, 57]];
   // Densest maps per level band, from NiaMeowDB's spawn-based ranking: map, max EXP/hr, main mob, its level,
-  // nearest potion shop, portals to it, note. Forgotten Hollow maps are left out because that area is not open.
+  // nearest potion shop, portals to it, note. Forgotten Hollow maps (open since 18 November) are not ranked here yet.
   var GRIND = [
     [1, 10, [["L Forest I", 333525, "Ribbon Pig", 10, "Kerning City", 3, "Snails up to Ribbon Pigs, next to Kerning"],
       ["The Tree That Grew II", 318571, "Slime", 6, "Ellinia", 4, "Slimes and Stumps only"],
@@ -1547,7 +2530,8 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
   function questPool(key, town, grade) {
     var G = window.GAME_DATA;
     if (!G || !G.quests) return [];
-    var skip = key === "il" ? { Warrior: 1, Bowman: 1, Thief: 1 } : { Warrior: 1, Bowman: 1, Magician: 1 };
+    var job = (CLASSES[key] && CLASSES[key].job) || (key === "il" ? "Magician" : "Thief");
+    var skip = { Warrior: 1, Bowman: 1, Magician: 1, Thief: 1 }; delete skip[job];
     return G.quests.filter(function (q) { return !skip[q.reg] && (!q.grade || (q.town === town && q.grade <= grade)); });
   }
   function questRows(list, L, done) {
@@ -1635,18 +2619,18 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
       phase = "Beginner";
       sp.push("1 SP a level into the Beginner skills: Three Snails, Recovery and Nimble Feet (3 each). Every character starts on Maple Island");
     } else if (L < 30) {
-      phase = "1st job: " + (key === "il" ? "Magician" : "Thief");
+      phase = "1st job: " + (c.job || (key === "il" ? "Magician" : "Thief"));
     } else {
       phase = "2nd job: " + c.name;
     }
     if (L >= 10 && L <= 30) inRange(p.first.steps, L).forEach(function (s) { sp.push(s[2]); });
     if (L >= 30) inRange(p.second, L).forEach(function (s) { sp.push((L === 30 ? "After advancing: " : "") + s[2]); });
-    if (L === 10) alert = "Level 10: advance now. " + (key === "il" ? "Grendel the Really Old in Ellinia." : "Dark Lord in Kerning City.") + " No stat requirement.";
+    if (L === 10) alert = "Level 10: advance now. " + (c.advance10 || (key === "il" ? "Grendel the Really Old in Ellinia." : "Dark Lord in Kerning City.")) + " No stat requirement.";
     if (L === 12) alert = "Level 12: take Kerning City citizenship (Roxy, Kerning City Civic Center).";
     if (L === 21) alert = "Level 21: Kerning PQ unlocks. Run it for the one-time King Slime quest scroll, the Squishy Shoes (wearable from level 28) and the reward box, not for EXP. See the Kerning PQ tab.";
     if (L === 30) alert = "Level 30: 2nd job. " + c.advanceAt30 + ".";
     if (key === "bandit" && route === "A" && L === 40) alert = "Level 40: use the SP Reset Scroll and switch to a dagger.";
-    if (L === 70) alert = "Level 70: 3rd job is not in the game yet. Keep training; 70 to 100 is a long grind.";
+    if (L === 70) alert = "Level 70: 3rd job is not in the game yet. Nexon plans a 3rd job test server in early 2027. Keep training; 70 to 100 is a long grind.";
 
     var ap = c.ap(L);
     var tr = inRange(c.train, L)[0];
@@ -1663,6 +2647,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
     var html = "";
     html += "<div class=\"class-head\"><h2>" + esc(c.name) + "</h2><span class=\"pill\">" + esc(c.tagline) + "</span></div>";
     html += "<p class=\"lead\">" + c.lead + "</p>";
+    if (c.tierNote) html += "<p class=\"small muted\">" + esc(c.tierNote) + "</p>";
     if (key === "bandit") {
       html += "<div class=\"card\" style=\"margin-bottom:14px\"><div class=\"lvl-row\" style=\"margin:0\">" + routeSeg + "</div><p class=\"small\" style=\"margin:10px 0 0\">" + c.routes[route].blurb + "</p></div>";
     }
@@ -1687,7 +2672,13 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
 
     // 1st job
     html += "<h2>1st job, levels 10 to 30</h2>";
-    if (key === "il") {
+    if (c.firstSkills) {
+      html += "<p class=\"lead\">61 SP from level 10 to 30. " + esc(c.firstLead || "") + "</p>";
+      html += "<div class=\"tbl-wrap\"><table><thead><tr><th>Skill</th><th class=\"num\">Max</th><th>What it does</th><th class=\"num\">At Lv 30</th></tr></thead><tbody>" +
+        c.firstSkills.map(function (s) {
+          return "<tr" + (s[3] ? "" : " class=\"muted\"") + "><td><strong>" + esc(s[0]) + "</strong></td><td class=\"num\">" + s[1] + "</td><td>" + esc(s[2]) + "</td><td class=\"num\">" + (s[3] ? "<strong>" + s[3] + "</strong>" : "0") + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    } else if (key === "il") {
       html += "<p class=\"lead\">The default build is cheap to run. The safer one stops Magic Armor at 8 and puts those 12 points into Magic Guard (15): more survivable, more MP potions. Take Energy Bolt over Magic Claw: same damage, less MP, more range.</p>";
       html += "<div class=\"tbl-wrap\"><table><thead><tr><th>Skill</th><th class=\"num\">Max</th><th class=\"num\">Default</th><th class=\"num\">Safer</th></tr></thead><tbody>" +
         [["Energy Bolt", 20, 20, 20], ["Improved MP Recovery", 15, 3, 3], ["Max MP Increase", 15, 15, 15], ["Magic Guard", 15, 3, 15], ["Magic Armor", 20, 20, 8], ["Magic Claw", 20, 0, 0]].map(function (r) {
@@ -1716,7 +2707,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
     }
 
     // weapons + training
-    html += "<h2>" + (key === "il" ? "Wands and staves" : key === "assassin" ? "Claws" : "Weapons") + "</h2>";
+    html += "<h2>" + (c.weaponsTitle || (key === "il" ? "Wands and staves" : key === "assassin" ? "Claws" : "Weapons")) + "</h2>";
     html += weaponTable(p.weapons, L);
     html += "<h2>Where to train</h2>";
     html += trainTable(c.train, L);
@@ -1773,11 +2764,9 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
   // ---------- checklist ----------
   var CHECK = [
     "Pre-download. Nexon Launcher: on launch day flip the MapleStory Classic World toggle and download the client. Steam: install and update the base MapleStory game now to shrink the launch patch.",
-    "Log in when Founder's Access opens: Tuesday 6 October, 18:00 UTC (21:00 Israel time).",
-    "Claim the Founder's Package from the in-game mailbox before 30 November.",
     "At level 10, take \"[Event] Founder's First Step\" from Maple Administrator and check in daily. Rewards are once per account per day, so claim on one character.",
     "Choose Classic or Modern (WASD) keys.",
-    "Kerning City citizenship at level 12 on all three characters.",
+    "Kerning City citizenship at level 12 on every character.",
     "Decide the Bandit route (reset scroll or pure dagger) before level 30."
   ];
   function renderChecklist() {
@@ -1813,10 +2802,12 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
     document.getElementById("fa-count").textContent = fmtCount(FA);
     document.getElementById("gl-count").textContent = fmtCount(GL);
   }
-  document.getElementById("fa-when").textContent = fmtWhen(FA);
-  document.getElementById("gl-when").textContent = fmtWhen(GL);
-  tick();
-  setInterval(tick, 30000);
+  if (document.getElementById("fa-when")) {
+    document.getElementById("fa-when").textContent = fmtWhen(FA);
+    document.getElementById("gl-when").textContent = fmtWhen(GL);
+    tick();
+    setInterval(tick, 30000);
+  }
 
   // ---------- tabs ----------
   // ---------- KPQ puzzle trackers ----------
@@ -3175,7 +4166,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
   });
   window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
 
-  ["bandit", "assassin", "il"].forEach(renderClass);
+  ["bandit", "assassin", "il", "fighter", "page", "spearman", "fp", "cleric", "hunter", "xbow"].forEach(renderClass);
   renderChecklist();
   renderPuzzles();
   renderOres();

@@ -123,7 +123,7 @@ nav.tabs {
   border-bottom: 1px solid var(--border);
   margin-top: 16px;
 }
-nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+nav.tabs .wrap { display: flex; gap: 4px; flex-wrap: wrap; row-gap: 0; }
 nav.tabs button {
   appearance: none; border: 0; background: none; color: var(--muted);
   font: inherit; font-weight: 600; padding: 12px 14px; cursor: pointer; white-space: nowrap;
@@ -441,7 +441,7 @@ footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top:
 
 <header class="top wrap">
   <h1><span>MapleStory Classic</span> builds</h1>
-  <p>Bandit, Assassin and Ice/Lightning Wizard for the launch version: level cap 100, no 3rd job yet.</p>
+  <p>All 10 classes for MapleStory Classic World: level cap 100, no 3rd job yet.</p>
 </header>
 
 <nav class="tabs" aria-label="Sections">
@@ -2625,7 +2625,7 @@ CLASSES_ADD["xbow"] = {
     }
     if (L >= 10 && L <= 30) inRange(p.first.steps, L).forEach(function (s) { sp.push(s[2]); });
     if (L >= 30) inRange(p.second, L).forEach(function (s) { sp.push((L === 30 ? "After advancing: " : "") + s[2]); });
-    if (L === 10) alert = "Level 10: advance now. " + (c.advance10 || (key === "il" ? "Grendel the Really Old in Ellinia." : "Dark Lord in Kerning City.")) + " No stat requirement.";
+    if (L === 10) alert = "Level 10: advance now. " + (c.advance10 || (key === "il" ? "Grendel the Really Old in Ellinia." : "Dark Lord in Kerning City.")) + (c.advance10 ? "" : " No stat requirement.");
     if (L === 12) alert = "Level 12: take Kerning City citizenship (Roxy, Kerning City Civic Center).";
     if (L === 21) alert = "Level 21: Kerning PQ unlocks. Run it for the one-time King Slime quest scroll, the Squishy Shoes (wearable from level 28) and the reward box, not for EXP. See the Kerning PQ tab.";
     if (L === 30) alert = "Level 30: 2nd job. " + c.advanceAt30 + ".";

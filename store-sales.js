@@ -3,7 +3,7 @@
 // One row per sale: [day (Israel time), item, sold for each, paid each (null = cost unknown, 0 = a drop), qty].
 // Profit = sold for x 0.97 (the 3% store fee) - paid. Claude appends a row each time Sergei reports a sale.
 window.STORE_SALES = {
-  updated: "2026-12-24T02:35",
+  updated: "2026-12-24T11:00",
   fee: 0.03,
   sales: [
     ["2026-10-24", "Mystery Palette Exchange Coupon", 115000, null, 1],
@@ -425,6 +425,7 @@ window.STORE_SALES = {
     ["2026-12-23", "Moss Antennae, LUK 5, Accuracy 1, 7 slots", 678999, 550000, 1],
     ["2026-12-23", "The Nine Dragons, W.ATT 76, 0 slots", 253999, 99999, 1],
     ["2026-12-23", "Hero's Gladius, W.ATT 74, 0 slots", 321999, 249999, 1],
-    ["2026-12-24", "Dark Avenger, LUK 17, 0 slots", 839999, 665000, 1]
+    ["2026-12-24", "Dark Avenger, LUK 17, 0 slots", 839999, 665000, 1],
+    ["2026-12-24", "Blue Calas (M), INT 16, 0 slots", 508999, 239000, 1]
   ]
 };

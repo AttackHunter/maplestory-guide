@@ -441,6 +441,7 @@ window.STORE_SALES = {
     ["2026-12-25", "Brown China top, LUK 4, 7 slots", 84999, 80000, 1],
     ["2026-12-25", "The Nine Dragons, W.ATT 76, 0 slots", 235999, 99999, 1],
     ["2026-12-25", "Orange Whitebottom Boots, SPEED 8, 0 slots", 169999, 114999, 1],
-    ["2026-12-25", "Ascetic Path, W.ATT 70, 7 slots", 17999, 21999, 1]
+    ["2026-12-25", "Ascetic Path, W.ATT 70, 7 slots", 17999, 21999, 1],
+    ["2026-12-25", "The Nine Dragons, W.ATT 76, 0 slots", 229999, 99999, 1]
   ]
 };

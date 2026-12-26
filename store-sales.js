@@ -454,6 +454,7 @@ window.STORE_SALES = {
     ["2026-12-26", "Steel Sylvia, LUK 3, Crit Rate 2, 5 slots", 999, null, 1],
     ["2026-12-26", "Old Raggedy Cape, W.DEF 20, M.DEF 21, 0 slots", 9999, null, 1],
     ["2026-12-26", "Steel Pow, DEX 5, Crit Rate 3, 5 slots", 34999, 22222, 1],
-    ["2026-12-26", "Vaulter 2000, W.ATT 69, 0 slots", 259999, 199999, 1]
+    ["2026-12-26", "Vaulter 2000, W.ATT 69, 0 slots", 259999, 199999, 1],
+    ["2026-12-26", "Olympus, W.ATT 76, 0 slots", 279999, 200000, 1]
   ]
 };

@@ -448,6 +448,6 @@ window.STORE_SALES = {
     ["2026-12-25", "Work Gloves, M.ATT 8, 0 slots", 739999, 500000, 1],
     ["2026-12-26", "Shinkita, W.ATT 78, 0 slots", 1729999, 1600000, 1],
     ["2026-12-26", "Shinkita, W.ATT 77, 0 slots", 999999, 999999, 1],
-    ["2026-12-26", "Red Starry Bandana, STR 3, Accuracy 8, 0 slots", 179999, 175555, 1]
+    ["2026-12-26", "Red Starry Bandana, STR 3, ACC 8, 0 slots", 179999, 175555, 1]
   ]
 };

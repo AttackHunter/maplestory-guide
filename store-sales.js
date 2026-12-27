@@ -458,6 +458,7 @@ window.STORE_SALES = {
     ["2026-12-26", "Olympus, W.ATT 76, 0 slots", 279999, 200000, 1],
     ["2026-12-26", "Blue Sauna Robe, DEX 11, 0 slots", 644999, 600000, 1],
     ["2026-12-26", "Sabretooth, W.ATT 68, 0 slots", 117999, 114000, 1],
-    ["2026-12-27", "Sai, W.ATT 69, 6 slots", 144999, 100000, 1]
+    ["2026-12-27", "Sai, W.ATT 69, 6 slots", 144999, 100000, 1],
+    ["2026-12-27", "Blue Sauna Robe, LUK 10, 0 slots", 474999, 444444, 1]
   ]
 };

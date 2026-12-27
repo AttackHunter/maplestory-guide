@@ -473,6 +473,7 @@ window.STORE_SALES = {
     ["2026-12-27", "Spiked Mace, W.ATT 69, 7 slots", 94999, 77777, 1],
     ["2026-12-27", "Adamantium Avarice, W.ATT 30, Crit Rate 1, 7 slots", 114999, 99999, 1],
     ["2026-12-27", "Sai, W.ATT 69, 6 slots", 169999, 100000, 1],
-    ["2026-12-27", "Olympus, W.ATT 76, 0 slots", 279999, 249999, 1]
+    ["2026-12-27", "Olympus, W.ATT 76, 0 slots", 279999, 249999, 1],
+    ["2026-12-27", "Blue Sauna Robe, STR 10, 0 slots", 569999, 499000, 1]
   ]
 };

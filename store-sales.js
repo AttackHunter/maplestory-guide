@@ -3,7 +3,7 @@
 // One row per sale: [day (Israel time), item, sold for each, paid each (null = cost unknown, 0 = a drop), qty].
 // Profit = sold for x 0.97 (the 3% store fee) - paid. Claude appends a row each time Sergei reports a sale.
 window.STORE_SALES = {
-  updated: "2026-12-28T19:16",
+  updated: "2026-12-28T20:40",
   fee: 0.03,
   sales: [
     ["2026-10-24", "Mystery Palette Exchange Coupon", 115000, null, 1],
@@ -416,6 +416,7 @@ window.STORE_SALES = {
     ["2026-12-21", "Work Gloves, CR 2, 4 slots", 49999, 25000, 1],
     ["2026-12-21", "Emerald Earrings, INT 8, Crit Damage 2, 0 slots", 999999, 799999, 1],
     ["2026-12-21", "Titan, W.ATT 76, 0 slots", 127999, 100000, 1],
+    ["2026-12-21", "Cape Accuracy Scroll: Lesser", 49999, 40000, 2],
     ["2026-12-22", "The Nine Dragons, W.ATT 77, 0 slots", 429999, 288888, 1],
     ["2026-12-22", "Emerald Earrings, STR 7, Crit Damage 2, 0 slots", 399999, 300000, 1],
     ["2026-12-23", "The Rising, W.ATT 83, 0 slots", 749999, 599999, 1],
@@ -425,6 +426,7 @@ window.STORE_SALES = {
     ["2026-12-23", "Moss Antennae, LUK 5, Accuracy 1, 7 slots", 678999, 550000, 1],
     ["2026-12-23", "The Nine Dragons, W.ATT 76, 0 slots", 253999, 99999, 1],
     ["2026-12-23", "Hero's Gladius, W.ATT 74, 0 slots", 321999, 249999, 1],
+    ["2026-12-23", "Cape Accuracy Scroll: Lesser", 49999, 40000, 12],
     ["2026-12-24", "Dark Avenger, LUK 17, 0 slots", 839999, 665000, 1],
     ["2026-12-24", "Blue Calas (M), INT 16, 0 slots", 508999, 239000, 1],
     ["2026-12-24", "Blue Sauna Robe (M), LUK 7, 0 slots", 164999, 159999, 1],
@@ -433,6 +435,7 @@ window.STORE_SALES = {
     ["2026-12-24", "Mystery Palette Exchange Coupon", 389999, 0, 1],
     ["2026-12-24", "Golden Mole W87, 0 slots", 492999, 399999, 1],
     ["2026-12-24", "Green Nymph Wing", 87999, 0, 1],
+    ["2026-12-24", "Bottomwear HP Scroll: Greater", 1999, 0, 1],
     ["2026-12-25", "Blade of Harmony, W.ATT 77, 0 slots", 199999, 100000, 1],
     ["2026-12-25", "Blue Starlight, INT 17, 0 slots", 454999, 399999, 1],
     ["2026-12-25", "Gephart, W.ATT 67, 0 slots", 129999, 100000, 1],
@@ -458,6 +461,7 @@ window.STORE_SALES = {
     ["2026-12-26", "Olympus, W.ATT 76, 0 slots", 279999, 200000, 1],
     ["2026-12-26", "Blue Sauna Robe, DEX 11, 0 slots", 644999, 600000, 1],
     ["2026-12-26", "Sabretooth, W.ATT 68, 0 slots", 117999, 114000, 1],
+    ["2026-12-26", "Cape Accuracy Scroll: Lesser", 49999, 40000, 1],
     ["2026-12-27", "Sai, W.ATT 69, 6 slots", 144999, 100000, 1],
     ["2026-12-27", "Blue Sauna Robe, LUK 10, 0 slots", 474999, 444444, 1],
     ["2026-12-27", "Dark Avarice, W.ATT 38, Crit Damage 1, 0 slots", 779999, 750000, 1],
@@ -480,6 +484,7 @@ window.STORE_SALES = {
     ["2026-12-27", "Iron Truncheon, W.ATT 68, 7 slots", 84999, 105000, 1],
     ["2026-12-27", "Black Napoleon, LUK 3, ACC 4, 4 slots", 84999, 49999, 1],
     ["2026-12-27", "Blue Sauna Robe (M), STR 12, 0 slots", 1099999, 999999, 1],
+    ["2026-12-27", "Cape Accuracy Scroll: Lesser", 49999, 40000, 8],
     ["2026-12-28", "Blue Icarus Cape, INT 2, ACC 3, 4 slots", 72999, 60000, 1],
     ["2026-12-28", "The Nine Dragons, W.ATT 76, 0 slots", 169999, 133333, 1],
     ["2026-12-28", "Golden Mole, W.ATT 87, 0 slots", 413999, 450000, 1],
@@ -506,6 +511,7 @@ window.STORE_SALES = {
     ["2026-12-28", "Brown Sonata, LUK 4, 7 slots", 24999, 41999, 1],
     ["2026-12-28", "Black Napoleon, LUK 3, ACC 4, 2 slots", 64999, 24499, 1],
     ["2026-12-28", "Green China top (M), DEX 5, 7 slots", 62999, 139999, 1],
-    ["2026-12-28", "Orange Whitebottom Boots, JUMP 5, SPEED 2, 0 slots", 19999, 9999, 1]
+    ["2026-12-28", "Orange Whitebottom Boots, JUMP 5, SPEED 2, 0 slots", 19999, 9999, 1],
+    ["2026-12-28", "Cape Accuracy Scroll: Lesser", 49999, 40000, 20]
   ]
 };

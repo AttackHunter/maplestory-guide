@@ -484,6 +484,7 @@ window.STORE_SALES = {
     ["2026-12-28", "The Nine Dragons, W.ATT 76, 0 slots", 169999, 133333, 1],
     ["2026-12-28", "Golden Mole, W.ATT 87, 0 slots", 413999, 450000, 1],
     ["2026-12-28", "Blue Starlight (M), INT 17, 0 slots", 449999, 469999, 1],
-    ["2026-12-28", "Blue Icarus Cape, INT 2, ACC 3, 4 slots", 72999, 60000, 1]
+    ["2026-12-28", "Blue Icarus Cape, INT 2, ACC 3, 4 slots", 72999, 60000, 1],
+    ["2026-12-28", "Black Napoleon, LUK 3, ACC 4, 4 slots", 88999, 49999, 1]
   ]
 };

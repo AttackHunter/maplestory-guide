@@ -518,6 +518,8 @@ window.STORE_SALES = {
     ["2026-12-29", "Cromi, M.ATT 79, 7 slots", 649999, 522222, 1],
     ["2026-12-29", "Magical Destruction Bow, W.ATT 74, 0 slots", 599999, 400000, 1],
     ["2026-12-29", "Serpent's Tongue, W.ATT 77, 0 slots", 694999, 599999, 1],
-    ["2026-12-29", "Dark Guise, LUK 4, 7 slots", 24999, 19999, 1]
+    ["2026-12-29", "Dark Guise, LUK 4, 7 slots", 24999, 19999, 1],
+    ["2026-12-29", "Dark Shadow Pants, LUK 5, 7 slots", 29999, 88000, 1],
+    ["2026-12-29", "Dark Shadow Top, LUK 5, 7 slots", 27999, 109999, 1]
   ]
 };

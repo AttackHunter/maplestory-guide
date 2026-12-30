@@ -542,6 +542,7 @@ window.STORE_SALES = {
     ["2026-12-30", "Black Napoleon, LUK 3, ACC 4, 2 slots", 63999, 24499, 1],
     ["2026-12-30", "Pansy Earrings, LUK 8, Crit Damage 4, 0 slots", 1329999, 1199999, 1],
     ["2026-12-30", "Blue Jangoon Shoes, SPEED 8, DEX 2, 0 slots", 229999, 150000, 1],
+    ["2026-12-30", "Black Napoleon, LUK 3, ACC 4, 2 slots", 63999, 34999, 1],
     ["2026-12-31", "Reef Claw, W.ATT 57, 0 slots", 119999, 10000, 1]
   ]
 };

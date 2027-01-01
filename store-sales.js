@@ -565,6 +565,6 @@ window.STORE_SALES = {
     ["2027-01-01", "Dark Moon Shoes, SPEED 7, 0 slots", 469999, 400000, 1],
     ["2027-01-01", "Dark Cleave, LUK 4, Crit Rate 8, 0 slots", 479999, 300000, 1],
     ["2027-01-01", "Adamantium Avarice, W.ATT 38, 0 slots", 769999, 624999, 1],
-    ["2027-01-01", "Squishy Shoes, LUK 2, 0 slots", 199999, 94444, 1]
+    ["2027-01-01", "Squishy Shoes, LUK 2, 0 slots", 179999, 94444, 1]
   ]
 };

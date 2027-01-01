@@ -561,6 +561,7 @@ window.STORE_SALES = {
     ["2027-01-01", "Red Viper, W.ATT 64, 0 slots", 439999, 399999, 1],
     ["2027-01-01", "Squishy Shoes, SPEED 7, 0 slots", 549999, 249999, 1],
     ["2027-01-01", "Pan Lid, W.DEF 47, 7 slots", 194999, 130000, 1],
-    ["2027-01-01", "Sai, W.ATT 70, 6 slots", 349999, 195999, 1]
+    ["2027-01-01", "Sai, W.ATT 70, 6 slots", 349999, 195999, 1],
+    ["2027-01-01", "Dark Moon Shoes, SPEED 7, 0 slots", 484999, 400000, 1]
   ]
 };

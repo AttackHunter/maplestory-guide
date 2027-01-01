@@ -557,6 +557,7 @@ window.STORE_SALES = {
     ["2026-12-31", "The Rising, W.ATT 83, 0 slots", 574999, 425000, 1],
     ["2027-01-01", "Fairy Wand, M.ATT 81, 0 slots", 374999, 248888, 1],
     ["2027-01-01", "Old Raggedy Cape, STR 5, 0 slots", 279999, 200000, 1],
-    ["2027-01-01", "Emerald Earrings, Crit Damage 7, 0 slots", 169999, 86199, 1]
+    ["2027-01-01", "Emerald Earrings, Crit Damage 7, 0 slots", 169999, 86199, 1],
+    ["2027-01-01", "Red Viper, W.ATT 64, 0 slots", 439999, 399999, 1]
   ]
 };

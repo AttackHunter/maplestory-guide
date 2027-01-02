@@ -569,6 +569,7 @@ window.STORE_SALES = {
     ["2027-01-01", "Knuckle Mace, W.ATT 79, 0 slots", 274999, 175000, 1],
     ["2027-01-02", "Sai, W.ATT 77, 0 slots", 1049999, 879999, 1],
     ["2027-01-02", "Manhole Cover, W.DEF 52, 7 slots", 489999, 369999, 1],
-    ["2027-01-02", "Dark Cleave, W.ATT 2, LUK 4, Crit Rate 2, 3 slots", 679999, 600000, 1]
+    ["2027-01-02", "Dark Cleave, W.ATT 2, LUK 4, Crit Rate 2, 3 slots", 679999, 600000, 1],
+    ["2027-01-02", "Steel Sylvia, LUK 3, Crit Rate 7, 0 slots", 269999, 184999, 1]
   ]
 };
